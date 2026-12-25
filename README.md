@@ -86,15 +86,21 @@ results/networks/
 └── {none,noise}/<radar>_f<k>/
     ├── pred.npz                           every prediction on the validation, test and degraded windows
     ├── ens.json, der.json                 settings, seeds, participants, checksums, epoch log
+    ├── eval.json                          settings and check of the prediction step
     ├── ens_epochs.csv, der_epochs.csv     losses and errors of every epoch
     └── ens_steps.csv, der_steps.csv       loss and learning rate of every batch
 ```
 
+`<set>` is `val`, `test`, `best` (best-case test windows) or `noise:<degradation>:<level>`; `<method>` is `ens`, `mc` or `der`; `<vital>` is
+`rr` or `hr`; N is the number of windows.
+
 | Array in `pred.npz` | Content |
 |---|---|
+| `idx\|val`, `idx\|test`, `idx\|best` | window numbers of these sets |
+| `const\|<vital>\|mean`, `median` | constant predictions from the training participants |
 | `<set>\|<method>\|<vital>\|pred`, `ale`, `epi` | estimate, aleatoric and epistemic uncertainty |
 | `raw\|<set>\|ens\|<vital>` (2, 5, N) | Laplace location and scale of the five ensemble members |
-| `raw\|<set>\|mc\|<vital>` (2, T, N) | the same for each MC-dropout pass |
+| `raw\|<set>\|mc\|<vital>` (2, 20, N) | the same for each of the 20 MC-dropout passes |
 | `raw\|<set>\|der\|<vital>` (4, N) | evidential parameters gamma, nu, alpha, beta |
 | `<set>\|cls\|rr\|pred`, `snr` | classical estimate and its SNR (signal-quality index: 1/SNR) |
 
@@ -116,8 +122,11 @@ results/
 data/
 └── hr_best_w40_s2.npz
     ├── <radar>|p4h, <radar>|p6            spectra of the two heart-rate chains, 10,089 windows x 769 frequencies, float16
+    ├── fused|p4h, fused|p6                mean of the three radars
     ├── fb                                 frequencies (Hz)
-    └── hr_*, q_*                          estimates and peak prominence of the chains
+    ├── hr_*, q_*                          estimates and peak prominence of the chains
+    ├── split                              0 training, 1 validation, 2 test; 10,089 windows x 5 folds
+    └── hr, rr, subject, rec, ...          labels, participant code and recording condition of every window
 ```
 
 ## Quick start
