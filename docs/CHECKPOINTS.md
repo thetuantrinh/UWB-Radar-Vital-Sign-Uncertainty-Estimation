@@ -1,6 +1,6 @@
 # Trained networks
 
-`networks.zip` (1.05 GB, not yet published) holds the weights of all networks behind the paper. `python scripts/unpack_release.py networks.zip`
+`networks.zip` (1.05 GB, coming soon) holds the weights of all networks behind the paper. `python scripts/unpack_release.py networks.zip`
 puts the files in these places; [`checkpoints_manifest.json`](checkpoints_manifest.json) lists size and SHA-256 of each file.
 
 | Files | Content | Trained on |

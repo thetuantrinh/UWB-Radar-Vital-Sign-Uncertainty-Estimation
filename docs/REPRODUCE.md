@@ -16,7 +16,7 @@ The script rebuilds the tables and figures, looks for every rebuilt table row in
 printed ones (both in `reference/`). Each step ends with `ok`, `FAILED` or `skipped`; the output of each step is in
 `reproduce_out/logs/`. It does not change `data/`, `results/` or `reference/`.
 
-The archives, the participant records and the IQ windows are not yet published; see the main README.
+The three archives are coming soon. The participant records and the IQ windows are not published; see the main README.
 What can be rebuilt depends on the files that are present; other steps are skipped:
 
 | Files | Rebuilt |

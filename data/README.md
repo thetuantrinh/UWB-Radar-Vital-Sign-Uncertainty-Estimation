@@ -4,7 +4,7 @@
 |---|---|---|
 | `windows.npz` | labels and conditions of the 10,089 windows (no signals) | participant record, not yet published |
 | `splits.json` | training, validation and test participants of the five folds | in the repository |
-| `hr_best_w40_s2.npz` | heart-rate spectra (`<radar>\|p4h`, `<radar>\|p6`, float16, 769 frequencies `fb` in Hz) and the estimates of every chain | `heart_rate_spectra.zip`, not yet published |
+| `hr_best_w40_s2.npz` | heart-rate spectra (`<radar>\|p4h`, `<radar>\|p6`, float16, 769 frequencies `fb` in Hz) and the estimates of every chain | `heart_rate_spectra.zip`, coming soon |
 | `<radar>_w40_s2.npz`, `<radar>_w40_s2_best.npz` | IQ windows of all conditions and of the best case (0.5 m, facing, still) | not part of the release |
 
 **Participant records.** Files with one value per window or participant are not in the repository: `data/windows.npz`, `results/*.npz`,

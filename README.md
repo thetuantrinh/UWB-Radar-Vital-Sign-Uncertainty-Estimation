@@ -19,6 +19,34 @@ The recordings come from the TIM 2026 multi-radar dataset
 
 ---
 
+## Main results
+
+Respiration rate (RR) is compared with a concordant but indirect reference (depth camera and finger PPG agree within 3 br/min). It
+exists for 53 % of all windows and 65 % of the best-case windows. All degradation levels are simulated stress levels, not measured
+hardware limits.
+
+| RR, all conditions, 17 unseen participants | Novelda | UMAIN | FMCW |
+|---|---|---|---|
+| Classical estimator, MAE (br/min) | 1.78 | 2.56 | 3.65 |
+| Deep ensemble, MAE (br/min) | 1.91 | 2.38 | 2.81 |
+| Constant (training mean), MAE (br/min) | 3.21 | 3.21 | 3.21 |
+| Classical estimator, best case (0.5 m, facing, still) | 0.84 | 1.14 | 2.84 |
+
+- **Largest errors:** breathing-band vibration and phase drift, followed by common-mode body motion and gain drift.
+- **Uncertainty on clean UWB data:** the classical signal-quality index ranked errors similarly to or better than the ensemble on the
+  tested measures, but its 95 % intervals were 31-49 % wider.
+- **Missed degradations:** on UWB, both approaches flagged phase drift and missed breathing-band vibration and gain drift. Coverage of
+  the ensemble intervals fell from 96 % to 57 % under 3-mm vibration (best case, mean of the three radars).
+- **Heart rate:** the radar-only chain had an MAE of 7.61 bpm and the population mean 8.29 bpm; the evaluated methods did not
+  demonstrate reliable heart-rate estimation in this cohort. One labelled enrolment window lowers the MAE to 4.37 bpm.
+
+Classical RR and HR errors against the level of each degradation (every estimator: [`results/REPORT.md`](results/REPORT.md)):
+
+![RR degradation curves](assets/degradation_rr.png)
+![HR degradation curves](assets/degradation_hr.png)
+
+---
+
 ## Repository structure
 
 ```
@@ -37,14 +65,60 @@ docs/           reproduction guide, description and checksums of the trained net
 
 | Part | Where | Status |
 |---|---|---|
-| Code, folds, aggregate results, printed tables and figures | this repository | available |
-| Predictions of the 90 main networks and of the 90 trained with noise, settings, training logs | `predictions.zip` (264 MB) | not yet published |
-| Weights of these networks and of the 10 heart-rate networks ([`docs/CHECKPOINTS.md`](docs/CHECKPOINTS.md)) | `networks.zip` (1.05 GB) | not yet published |
-| Heart-rate spectra of every window | `heart_rate_spectra.zip` (98 MB) | not yet published |
-| Labels, conditions and stored estimates of every window (participant records) | [`data/README.md`](data/README.md) | not yet published |
-| IQ windows | [`data/README.md`](data/README.md) | not part of the release |
+| Code, folds, aggregate results, printed tables and figures | this repository | Available |
+| Predictions, settings and training logs of the networks | `predictions.zip` (264 MB) | **Coming soon** |
+| Trained networks | `networks.zip` (1.05 GB) | **Coming soon** |
+| Heart-rate spectra | `heart_rate_spectra.zip` (98 MB) | **Coming soon** |
+| Labels, conditions and stored estimates of every window (participant records) | [`data/README.md`](data/README.md) | Not yet published |
+| IQ windows | [`data/README.md`](data/README.md) | Not part of the release |
 
 Participants appear only as codes `S01`-`S17`.
+
+### Structure of the archives (coming soon)
+
+The files are shown at the places where `scripts/unpack_release.py` puts them. `<radar>` is `novelda`, `umain` or `fmcw`; `<k>` is the test
+fold, 0-4. `none` holds the networks trained on clean windows (main results), `noise` those trained with random degradations.
+
+**`predictions.zip`**: 30 runs (2 trainings x 3 radars x 5 folds)
+
+```
+results/networks/
+└── {none,noise}/<radar>_f<k>/
+    ├── pred.npz                           every prediction on the validation, test and degraded windows
+    ├── ens.json, der.json                 settings, seeds, participants, checksums, epoch log
+    ├── ens_epochs.csv, der_epochs.csv     losses and errors of every epoch
+    └── ens_steps.csv, der_steps.csv       loss and learning rate of every batch
+```
+
+| Array in `pred.npz` | Content |
+|---|---|
+| `<set>\|<method>\|<vital>\|pred`, `ale`, `epi` | estimate, aleatoric and epistemic uncertainty |
+| `raw\|<set>\|ens\|<vital>` (2, 5, N) | Laplace location and scale of the five ensemble members |
+| `raw\|<set>\|mc\|<vital>` (2, T, N) | the same for each MC-dropout pass |
+| `raw\|<set>\|der\|<vital>` (4, N) | evidential parameters gamma, nu, alpha, beta |
+| `<set>\|cls\|rr\|pred`, `snr` | classical estimate and its SNR (signal-quality index: 1/SNR) |
+
+**`networks.zip`**: 70 files with 190 networks; size and SHA-256 of each file in
+[`docs/checkpoints_manifest.json`](docs/checkpoints_manifest.json), architecture and loading example in [`docs/CHECKPOINTS.md`](docs/CHECKPOINTS.md)
+
+```
+results/
+├── networks/{none,noise}/<radar>_f<k>/
+│   ├── ens.pt                             deep ensemble, 5 networks (the first is also the MC-dropout network)
+│   └── der.pt                             evidential network
+└── hr_networks/{none,prior}_f<k>/
+    └── model.pt                           HRSpecNet without / with one enrolment heart rate
+```
+
+**`heart_rate_spectra.zip`**
+
+```
+data/
+└── hr_best_w40_s2.npz
+    ├── <radar>|p4h, <radar>|p6            spectra of the two heart-rate chains, 10,089 windows x 769 frequencies, float16
+    ├── fb                                 frequencies (Hz)
+    └── hr_*, q_*                          estimates and peak prominence of the chains
+```
 
 ## Quick start
 
@@ -58,13 +132,13 @@ python -m pytest                            # CPU, synthetic signals
 ### 1. Rebuild the tables and figures of the paper
 
 ```bash
-python scripts/unpack_release.py predictions.zip networks.zip heart_rate_spectra.zip    # once the archives are available
+python scripts/unpack_release.py predictions.zip networks.zip heart_rate_spectra.zip    # coming soon
 bash scripts/reproduce_all.sh                                                           # results in reproduce_out/new, one log per step
 ```
 
 The script compares every rebuilt table row and figure with the printed ones, and skips the steps whose data are missing. With this
-repository alone it checks the signal processing and rebuilds the table of radar-specific sensitivity; every other table needs the files
-marked "not yet published". Details: [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
+repository alone it checks the signal processing and rebuilds the table of radar-specific sensitivity; every other table needs
+the archives (coming soon) and the participant records. Details: [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
 
 ### 2. Try the degradation models on synthetic signals (no download)
 
@@ -124,34 +198,6 @@ All 17 impairments (77 severity levels, plus 3 observation window lengths in `su
 | | `vibration_hr` | `0.01, 0.03, 0.1, 0.3` mm | Platform vibration inside cardiac band ($0.8\text{–}2.5\text{ Hz}$) |
 | | `vibration_rr` | `0.1, 0.3, 1, 3` mm | Platform vibration inside breathing band ($0.15\text{–}0.5\text{ Hz}$) |
 | **Observation** | `crop` *(in `survey.py`)* | `30, 20, 10` s | Reduced observation window length (from 40 s) |
-
----
-
-## Main results
-
-Respiration rate (RR) is compared with a concordant but indirect reference (depth camera and finger PPG agree within 3 br/min). It
-exists for 53 % of all windows and 65 % of the best-case windows. All degradation levels are simulated stress levels, not measured
-hardware limits.
-
-| RR, all conditions, 17 unseen participants | Novelda | UMAIN | FMCW |
-|---|---|---|---|
-| Classical estimator, MAE (br/min) | 1.78 | 2.56 | 3.65 |
-| Deep ensemble, MAE (br/min) | 1.91 | 2.38 | 2.81 |
-| Constant (training mean), MAE (br/min) | 3.21 | 3.21 | 3.21 |
-| Classical estimator, best case (0.5 m, facing, still) | 0.84 | 1.14 | 2.84 |
-
-- **Largest errors:** breathing-band vibration and phase drift, followed by common-mode body motion and gain drift.
-- **Uncertainty on clean UWB data:** the classical signal-quality index ranked errors similarly to or better than the ensemble on the
-  tested measures, but its 95 % intervals were 31-49 % wider.
-- **Missed degradations:** on UWB, both approaches flagged phase drift and missed breathing-band vibration and gain drift. Coverage of
-  the ensemble intervals fell from 96 % to 57 % under 3-mm vibration (best case, mean of the three radars).
-- **Heart rate:** the radar-only chain had an MAE of 7.61 bpm and the population mean 8.29 bpm; the evaluated methods did not
-  demonstrate reliable heart-rate estimation in this cohort. One labelled enrolment window lowers the MAE to 4.37 bpm.
-
-Classical RR and HR errors against the level of each degradation (every estimator: [`results/REPORT.md`](results/REPORT.md)):
-
-![RR degradation curves](assets/degradation_rr.png)
-![HR degradation curves](assets/degradation_hr.png)
 
 ---
 
