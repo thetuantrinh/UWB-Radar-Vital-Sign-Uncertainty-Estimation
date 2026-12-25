@@ -2,12 +2,12 @@
 
 | File | Content | Where |
 |---|---|---|
-| `windows.npz` | labels and conditions of the 10,089 windows (no signals) | participant record, not yet published |
+| `windows.npz` | labels and conditions of the 10,089 windows (no signals) | participant record, will be released after publication of the paper |
 | `splits.json` | training, validation and test participants of the five folds | in the repository |
-| `hr_best_w40_s2.npz` | heart-rate spectra (`<radar>\|p4h`, `<radar>\|p6`, float16, 769 frequencies `fb` in Hz) and the estimates of every chain | `heart_rate_spectra.zip`, coming soon |
-| `<radar>_w40_s2.npz`, `<radar>_w40_s2_best.npz` | IQ windows of all conditions and of the best case (0.5 m, facing, still) | not part of the release |
+| `hr_best_w40_s2.npz` | heart-rate spectra (`<radar>\|p4h`, `<radar>\|p6`, float16, 769 frequencies `fb` in Hz) and the estimates of every chain | `heart_rate_spectra.zip`, will be released after publication of the paper |
+| `<radar>_w40_s2.npz`, `<radar>_w40_s2_best.npz` | IQ windows of all conditions and of the best case (0.5 m, facing, still) | will be released after publication of the paper |
 
-**Participant records.** Files with one value per window or participant are not in the repository: `data/windows.npz`, `results/*.npz`,
+**Participant records.** Files with one value per window or participant are not yet in the repository and will be released after publication of the paper: `data/windows.npz`, `results/*.npz`,
 `results/hr_networks/*/preds.npz`, `results/networks/summary/classical_draws.npz`, and `dataset.json` and `hr_person.json` in
 `results/rebuilt/figures/`. Steps that need them are skipped by `scripts/reproduce_all.sh`. Requests: see the contact in the main README.
 

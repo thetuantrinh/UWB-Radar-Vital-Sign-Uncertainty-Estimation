@@ -66,15 +66,15 @@ docs/           reproduction guide, description and checksums of the trained net
 | Part | Where | Status |
 |---|---|---|
 | Code, folds, aggregate results, printed tables and figures | this repository | Available |
-| Predictions, settings and training logs of the networks | `predictions.zip` (264 MB) | **Coming soon** |
-| Trained networks | `networks.zip` (1.05 GB) | **Coming soon** |
-| Heart-rate spectra | `heart_rate_spectra.zip` (98 MB) | **Coming soon** |
-| Labels, conditions and stored estimates of every window (participant records) | [`data/README.md`](data/README.md) | Not yet published |
-| IQ windows | [`data/README.md`](data/README.md) | Not part of the release |
+| Predictions, settings and training logs of the networks | `predictions.zip` (264 MB) | Will be released after publication of the paper |
+| Trained networks | `networks.zip` (1.05 GB) | Will be released after publication of the paper |
+| Heart-rate spectra | `heart_rate_spectra.zip` (98 MB) | Will be released after publication of the paper |
+| Labels, conditions and stored estimates of every window (participant records) | [`data/README.md`](data/README.md) | Will be released after publication of the paper |
+| IQ windows | [`data/README.md`](data/README.md) | Will be released after publication of the paper |
 
 Participants appear only as codes `S01`-`S17`.
 
-### Structure of the archives (coming soon)
+### Structure of the archives (released after publication of the paper)
 
 The files are shown at the places where `scripts/unpack_release.py` puts them. `<radar>` is `novelda`, `umain` or `fmcw`; `<k>` is the test
 fold, 0-4. `none` holds the networks trained on clean windows (main results), `noise` those trained with random degradations.
@@ -141,13 +141,13 @@ python -m pytest                            # CPU, synthetic signals
 ### 1. Rebuild the tables and figures of the paper
 
 ```bash
-python scripts/unpack_release.py predictions.zip networks.zip heart_rate_spectra.zip    # coming soon
+python scripts/unpack_release.py predictions.zip networks.zip heart_rate_spectra.zip    # after publication
 bash scripts/reproduce_all.sh                                                           # results in reproduce_out/new, one log per step
 ```
 
 The script compares every rebuilt table row and figure with the printed ones, and skips the steps whose data are missing. With this
 repository alone it checks the signal processing and rebuilds the table of radar-specific sensitivity; every other table needs
-the archives (coming soon) and the participant records. Details: [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
+the archives and the participant records, which will be released after publication of the paper. Details: [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
 
 ### 2. Try the degradation models on synthetic signals (no download)
 

@@ -16,7 +16,7 @@ The script rebuilds the tables and figures, looks for every rebuilt table row in
 printed ones (both in `reference/`). Each step ends with `ok`, `FAILED` or `skipped`; the output of each step is in
 `reproduce_out/logs/`. It does not change `data/`, `results/` or `reference/`.
 
-The three archives are coming soon. The participant records and the IQ windows are not published; see the main README.
+The three archives, the participant records and the IQ windows will be released after publication of the paper; see the main README.
 What can be rebuilt depends on the files that are present; other steps are skipped:
 
 | Files | Rebuilt |
@@ -25,7 +25,7 @@ What can be rebuilt depends on the files that are present; other steps are skipp
 | and the participant records (see [`../data/README.md`](../data/README.md)) | tables of the classical estimators and noise draws; Figs. 5 and S2 |
 | and `predictions.zip` | all tables and figures of the networks |
 | and `heart_rate_spectra.zip` | heart-rate table (Table III), Fig. S9 |
-| and the IQ windows (not part of the release, see `data/README.md`) | Figs. 3, 6, S1 and S3; `--full`; `--train` |
+| and the IQ windows (released after publication, see `data/README.md`) | Figs. 3, 6, S1 and S3; `--full`; `--train` |
 
 | Command | What is computed again | Time |
 |---|---|---|

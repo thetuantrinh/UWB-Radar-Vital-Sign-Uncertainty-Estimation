@@ -29,7 +29,7 @@ if os.path.exists(data_path):
     W = load(a.radar, a.data)
     mode = "real dataset"
 else:
-    print(f"[Info] '{data_path}' not found (the IQ windows are not part of the release).")
+    print(f"[Info] '{data_path}' not found (the IQ windows will be released after publication of the paper).")
     print(f"[Info] Running quickstart with built-in synthetic IQ windows for {a.radar.upper()}...\n")
     W = synthetic_windows(a.radar, n=85, seed=0)
     mode = "synthetic demo"
