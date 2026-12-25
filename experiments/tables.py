@@ -751,7 +751,7 @@ class Tables:
             t = t.replace(line, line + "\n\\rev{\\quad this paper} & " + " & ".join(f"\\rev{{{n(x)}}}" for x in v) + r" \\")
         a, b = t.index(r"\caption{"), t.index(r"\label{tab:seedvar}")
         cap = (r"\caption{Training-seed variability of the RR deep ensemble\rev{. Rows with ranges: mean [min, max] over three "
-               r"earlier training runs of the same configuration with different seeds, whose weights were not kept; they only "
+               r"earlier training runs of the same configuration with different seeds; they only "
                r"show the spread between runs. ``This paper'': the networks of all other tables, tested on new noise draws}. All "
                r"conditions: MAE (br/min), Spearman $\rho$ of $\stot$ with $|e|$, MAE@80; best case: clean MAE, $\Delta$MAE at the "
                r"most severe level of five degradations (thermal, interference, phase drift, gain drift, breathing-band "
@@ -773,7 +773,7 @@ class Tables:
         cl = ", ".join(f"{TITLE[r]} {n(self.lab(r, 'ens', 'best')['err'].mean())}" for r in RADAR_LIST)
         cap = (r"Deep ensemble, RR on the best-case windows: $\Delta$MAE (br/min) / detection AUROC of $\stot$ at each level. "
                r"Common-mode (CM) vs.\ body-only motion at 0.2, 0.5, 1, 2, 5\,mm \rev{(networks of the main paper; clean MAE "
-               + cl + r"\,br/min). $^\dagger$Earlier training run of the same configuration whose weights were not kept (clean MAE "
+               + cl + r"\,br/min). $^\dagger$Earlier training run of the same configuration (clean MAE "
                r"1.11, 1.28, 2.02\,br/min)}: receiver noise white across bins vs.\ injected in fast time before the UWB filter at "
                r"SNR 20, 10, 5, 0, $-5$, $-10$\,dB (identical for FMCW, whose bins come from an FFT)\rev{; only the comparison "
                r"between these two rows is used}.")
