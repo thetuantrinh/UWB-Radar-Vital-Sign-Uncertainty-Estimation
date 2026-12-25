@@ -1,6 +1,6 @@
 """Noise survey: every noise type x level (radarnoise.noise.NOISES) and observation length, injected into the IQ of
 the test windows, demodulated, and estimated by every classical estimator (radarnoise.estimators) and, when
-checkpoints exist, by trained networks of that fold (Part 2/3 — Coming soon!).
+checkpoints exist, by trained networks of that fold.
 
 Test windows: subject-disjoint folds pooled (each window scored by models that never saw its subject). Default test
 set is the best case (0.5 m, facing, still), so measured degradation is caused by the injected noise; --test-cond

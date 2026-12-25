@@ -1,0 +1,30 @@
+\begin{table*}[!htb]
+\caption{Complete classical survey, UMAIN, RR: MAE (br/min) at every level (mild $\rightarrow$ severe),
+best-case test windows, estimator fixed on the participants not tested in the fold (rr\_fft\_snr);
+bold = no better than the constant (2.74); $\ell^*$ = breakdown level.}\label{tab:surveyumainrr}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcl l@{}}
+\toprule
+Degradation & Clean & Level: MAE & $\ell^*$ \\ \midrule
+thermal & 1.14 & 20: 1.18, 10: 1.20, 5: 1.24, 0: 1.33, $-$5: 1.56, $-$10: 1.85 & none \\
+quantization & 1.14 & 12: 1.14, 10: 1.14, 8: 1.16, 6: 1.09, 4: 1.19 & none \\
+impulsive & 1.14 & 0.001: 1.11, 0.003: 1.08, 0.01: 1.27, 0.03: 1.53, 0.1: 2.07 & none \\
+interference & 1.14 & 20: 1.24, 10: 1.57, 0: 2.31, $-$10: 2.59 & none \\
+phase drift & 1.14 & 0.01: 1.22, 0.03: 1.40, 0.1: 2.06, \textbf{0.3: 3.54}, \textbf{1.0: 4.63} & 0.3 \\
+IQ imbalance & 1.14 & 0.05: 1.18, 0.1: 1.18, 0.2: 1.17, 0.3: 1.18, 0.5: 1.33 & none \\
+gain drift & 1.14 & 0.05: 1.50, 0.1: 2.58, \textbf{0.2: 3.21}, \textbf{0.5: 3.59} & 0.2 \\
+frame loss & 1.14 & 0.01: 1.15, 0.05: 1.16, 0.1: 1.18, 0.2: 1.27, 0.4: 1.31 & none \\
+timing jitter & 1.14 & 2: 1.14, 5: 1.14, 10: 1.13, 20: 1.15 & none \\
+clock drift & 1.14 & 0.5: 1.15, 1: 1.18, 2: 1.23, 5: 1.50 & none \\
+static clutter & 1.14 & 0: 1.14, 10: 1.14, 20: 1.14, 30: 1.14, 40: 1.14 & none \\
+moving clutter & 1.14 & 0.1: 1.12, 0.3: 1.20, 1: 1.31, 3: 1.65 & none \\
+slow-time echo & 1.14 & 0.1: 1.15, 0.3: 1.15, 0.5: 1.14, 0.8: 1.20 & none \\
+range offset & 1.14 & 1: 1.25, 2: 1.50, 4: 1.71, 8: 2.05 & none \\
+body motion (CM) & 1.14 & 0.2: 1.31, 0.5: 1.67, 1: 2.67, \textbf{2: 3.22}, \textbf{5: 3.52} & 2 \\
+vibration (HR) & 1.14 & 0.01: 1.14, 0.03: 1.14, 0.1: 1.14, 0.3: 1.16 & none \\
+vibration (RR) & 1.14 & 0.1: 1.65, \textbf{0.3: 3.10}, \textbf{1: 5.11}, \textbf{3: 6.34} & 0.3 \\
+window crop & 1.14 & 30: 1.29, 20: 1.96, \textbf{10: 2.77} & 10 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,48 @@
+\begin{table}[!htb]
+\caption{Clean accuracy of every classical estimator, best-case test windows (MAE; share within 2\,br/min for RR and 5\,bpm for HR).}\label{tab:classclean}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Radar & Estimator & MAE & within \\ \midrule
+Novelda & rr\_fft\_snr & 0.84 & 92\,\% \\
+ & rr\_fft\_avg & 0.96 & 90\,\% \\
+ & rr\_fft\_chest & 0.96 & 90\,\% \\
+ & rr\_acf\_snr & 1.22 & 85\,\% \\
+ & rr\_acf\_chest & 1.35 & 85\,\% \\
+ & constant (training mean) & 2.74 & 43\,\% \\
+ & hr\_fft\_snr & 14.60 & 45\,\% \\
+ & hr\_fft\_avg & 14.86 & 43\,\% \\
+ & hr\_fft\_chest & 15.18 & 41\,\% \\
+ & hr\_acf\_snr & 19.53 & 27\,\% \\
+ & hr\_acf\_chest & 20.78 & 23\,\% \\
+ & constant (training mean) & 8.35 & 42\,\% \\
+\midrule
+UMAIN & rr\_fft\_snr & 1.14 & 87\,\% \\
+ & rr\_fft\_avg & 1.33 & 83\,\% \\
+ & rr\_fft\_chest & 1.37 & 82\,\% \\
+ & rr\_acf\_snr & 1.97 & 73\,\% \\
+ & rr\_acf\_chest & 2.52 & 67\,\% \\
+ & constant (training mean) & 2.74 & 43\,\% \\
+ & hr\_acf\_chest & 18.95 & 20\,\% \\
+ & hr\_acf\_snr & 19.68 & 20\,\% \\
+ & hr\_fft\_avg & 20.82 & 31\,\% \\
+ & hr\_fft\_snr & 20.86 & 30\,\% \\
+ & hr\_fft\_chest & 22.08 & 29\,\% \\
+ & constant (training mean) & 8.35 & 42\,\% \\
+\midrule
+FMCW & rr\_fft\_snr & 2.84 & 58\,\% \\
+ & rr\_fft\_chest & 3.13 & 53\,\% \\
+ & rr\_fft\_avg & 3.70 & 45\,\% \\
+ & rr\_acf\_snr & 4.04 & 45\,\% \\
+ & rr\_acf\_chest & 4.31 & 44\,\% \\
+ & constant (training mean) & 2.74 & 43\,\% \\
+ & hr\_fft\_chest & 16.42 & 25\,\% \\
+ & hr\_fft\_snr & 17.18 & 21\,\% \\
+ & hr\_fft\_avg & 18.13 & 12\,\% \\
+ & hr\_acf\_snr & 18.26 & 15\,\% \\
+ & hr\_acf\_chest & 18.66 & 17\,\% \\
+ & constant (training mean) & 8.35 & 42\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}

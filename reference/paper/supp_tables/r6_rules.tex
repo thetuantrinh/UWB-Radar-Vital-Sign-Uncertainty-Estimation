@@ -1,0 +1,21 @@
+\begin{table}[!htb]
+\caption{Data used to choose each setting. Training and validation refer to the participants of the same fold
+(Table~\ref{tab:splits}).}\label{tab:rules}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+{\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9in}>{\raggedright\arraybackslash}p{3.6in}@{}}
+\toprule
+Setting & Data used \\ \midrule
+Weights of the 90 networks for RR and HR with uncertainty & training participants; 20 epochs, no early stopping \\
+Network architecture and hyper-parameters & one fixed setting for all folds and radars;  \\
+Classical RR and HR variant & training and validation participants, clean best-case windows (same variant in every fold) \\
+Constant (mean, median) & training participants \\
+Conformal factor $\hat q$ & validation participants \\
+Alert threshold (5\,\% clean alerts) & validation participants \\
+Two-sided SQI rule; SQI threshold for withholding half of the output & validation participants \\
+Gate of the HR chain; $h$ and $T$ of the enrolment rule & training and validation participants \\
+Form of the HR chain and of the enrolment rule & all 17 participants (exploratory) \\
+HRSpecNet (ten separate networks) & weights: training participants; number of epochs: validation participants (early stopping); input chains: all 17 participants (exploratory) \\
+\bottomrule
+\end{tabular}}
+\end{table}

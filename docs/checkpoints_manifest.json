@@ -1,0 +1,282 @@
+{
+ "results/networks/noise/fmcw_f0/der.pt": {
+  "bytes": 5744133,
+  "sha256": "8272460eb59edbc18c8824b6c300cec57fcf7c762ad1127c44943e35f4975332"
+ },
+ "results/networks/noise/fmcw_f0/ens.pt": {
+  "bytes": 28698155,
+  "sha256": "dbc12976de5edf740a34895bce2fc5abedf179b1c78ca59d13b3828bdf5907e3"
+ },
+ "results/networks/noise/fmcw_f1/der.pt": {
+  "bytes": 5744133,
+  "sha256": "5fd412e66fd36cfad09d3271dc5b4a194cb0f93b8de4d9c8fc4b65356b295811"
+ },
+ "results/networks/noise/fmcw_f1/ens.pt": {
+  "bytes": 28698155,
+  "sha256": "b3c45bbe546ca3e94990fef27c980fd85c661de7961d353adf97be44a87c40e5"
+ },
+ "results/networks/noise/fmcw_f2/der.pt": {
+  "bytes": 5744133,
+  "sha256": "78ba5c8bc54751cf828b98ccca1e10419ae7f98ff8d7b25f48cd8146424fa0f4"
+ },
+ "results/networks/noise/fmcw_f2/ens.pt": {
+  "bytes": 28698155,
+  "sha256": "9566df3486bd31678a1491ef27b5d21d2b2dee205a97ccfb19e514bc266697b4"
+ },
+ "results/networks/noise/fmcw_f3/der.pt": {
+  "bytes": 5744133,
+  "sha256": "572d66e8814fa8dbc5f44b93914a8450c4672d9fd3fb54b6aee7a163be3fdf2d"
+ },
+ "results/networks/noise/fmcw_f3/ens.pt": {
+  "bytes": 28698155,
+  "sha256": "cd034b927ad54c9e49de7bd3e55431561c3cbeb651fe83c08027b283818a511a"
+ },
+ "results/networks/noise/fmcw_f4/der.pt": {
+  "bytes": 5744133,
+  "sha256": "5b7d15f32cfbc2628ad2cd29c9eb1d9064b043b6ccbe958854baeae9c451c39d"
+ },
+ "results/networks/noise/fmcw_f4/ens.pt": {
+  "bytes": 28698155,
+  "sha256": "53f8851c2d1f95aa36a15a82dab537065486857a6e425d510057a9dd011be23f"
+ },
+ "results/networks/noise/novelda_f0/der.pt": {
+  "bytes": 5744397,
+  "sha256": "7598d035dbf3e09ad42b1a796bf9aa70e4a748e91967e6164e2b0c1a91746a16"
+ },
+ "results/networks/noise/novelda_f0/ens.pt": {
+  "bytes": 28699403,
+  "sha256": "7e0221828ad4a49a25dd30ac7abe29d36c7651f83d713278b8ea5f5829c4eceb"
+ },
+ "results/networks/noise/novelda_f1/der.pt": {
+  "bytes": 5744397,
+  "sha256": "f05bdb9a9a083b71ad11dfcc080df388179c8d6d6a688335c9f249de66c91bd9"
+ },
+ "results/networks/noise/novelda_f1/ens.pt": {
+  "bytes": 28699403,
+  "sha256": "cb1f2a60c095389d365e1f842a70800beaf6cb40c9c8bfc0f550b03cd0301fdd"
+ },
+ "results/networks/noise/novelda_f2/der.pt": {
+  "bytes": 5744397,
+  "sha256": "549d53350177634fb58a2d1dc272aee36b2c996d04f26e3d06ce001980aae816"
+ },
+ "results/networks/noise/novelda_f2/ens.pt": {
+  "bytes": 28699403,
+  "sha256": "11661fe8f75da5f8082e6e23ac3b4d5b4bcb63ca83904b822f9e1d40653740f7"
+ },
+ "results/networks/noise/novelda_f3/der.pt": {
+  "bytes": 5744397,
+  "sha256": "868c09c5d2200eb99bb11422f7e3fd56863b8cb0130b5a8060159d45bd0a1ff5"
+ },
+ "results/networks/noise/novelda_f3/ens.pt": {
+  "bytes": 28699403,
+  "sha256": "8946d3aa207e87b12f05f0f74f30b620b147f464a80ad44c5bea18f9f953f0a3"
+ },
+ "results/networks/noise/novelda_f4/der.pt": {
+  "bytes": 5744397,
+  "sha256": "22fca14c5b187b025cd8dfa742e099f39556c95c3c1d8c141956c1d5d085ad0b"
+ },
+ "results/networks/noise/novelda_f4/ens.pt": {
+  "bytes": 28699403,
+  "sha256": "fc0dcf75241f701020657d2f04ebc94bc396624ce4a46c01e59d9d0c3d1f44b7"
+ },
+ "results/networks/noise/umain_f0/der.pt": {
+  "bytes": 5744221,
+  "sha256": "feb7765bdb16b6274fa2f2835a1418cd80e9374ff9642761c329cc734bb2342d"
+ },
+ "results/networks/noise/umain_f0/ens.pt": {
+  "bytes": 28698571,
+  "sha256": "751942dd95cb69b8fc436a9d04c549437d61f8054d362ff2914a981e66a514ef"
+ },
+ "results/networks/noise/umain_f1/der.pt": {
+  "bytes": 5744221,
+  "sha256": "066977ca6ae0c072eb55e3f96cd350c43e18f6b64ff7770a817c16fd0eb2ddeb"
+ },
+ "results/networks/noise/umain_f1/ens.pt": {
+  "bytes": 28698571,
+  "sha256": "c103a40d1b8a219db322a8bbbb53a128f1aa03779066ccb2025e4b4398bb4092"
+ },
+ "results/networks/noise/umain_f2/der.pt": {
+  "bytes": 5744221,
+  "sha256": "6e805be6ff91f9d5b25ebee277afc6e6533f0f4eed69975f9e2184d91dc029f4"
+ },
+ "results/networks/noise/umain_f2/ens.pt": {
+  "bytes": 28698571,
+  "sha256": "4799d0677575d5bf441dbd219632b4fccc1722d582e26e2291236346994944e6"
+ },
+ "results/networks/noise/umain_f3/der.pt": {
+  "bytes": 5744221,
+  "sha256": "849fdafbe79e872143359d22c431fa04c4b2ac11700a3152ee08a8988d9405ef"
+ },
+ "results/networks/noise/umain_f3/ens.pt": {
+  "bytes": 28698571,
+  "sha256": "b971bb6fbeb3f2547f998a9620e85d21c38a1c7049a9b5f0e81dec543659451c"
+ },
+ "results/networks/noise/umain_f4/der.pt": {
+  "bytes": 5744221,
+  "sha256": "f438a02a6cc25beb3d14bf0bd1c6788bf42092e10e2cb72c82288f3d35d66738"
+ },
+ "results/networks/noise/umain_f4/ens.pt": {
+  "bytes": 28698571,
+  "sha256": "77ecc5c7189e4c0cdfadeaace01125f0458609e80378a08095a5964d8d1f6c7d"
+ },
+ "results/networks/none/fmcw_f0/der.pt": {
+  "bytes": 5744045,
+  "sha256": "74ef59f98400baa39aaaf5390f30393844d22540759d5f0c3dba010d70903541"
+ },
+ "results/networks/none/fmcw_f0/ens.pt": {
+  "bytes": 28697739,
+  "sha256": "b8133e4aa05f7b659072de6217a4e0669c5f1ba35df37332b18bdd97b8419e52"
+ },
+ "results/networks/none/fmcw_f1/der.pt": {
+  "bytes": 5744045,
+  "sha256": "609e828fe38e47bda26b5c630861f61bba286f07581117848e6373ab83a13b1f"
+ },
+ "results/networks/none/fmcw_f1/ens.pt": {
+  "bytes": 28697739,
+  "sha256": "0c985c8e1fcffe73e04181c5603c202ba3309b05eb63f798ede5293622efc657"
+ },
+ "results/networks/none/fmcw_f2/der.pt": {
+  "bytes": 5744045,
+  "sha256": "35029ac0323c9dc10d0b6479f3fc5a9525f62f80e375bd0b0bcf72b8c76107a9"
+ },
+ "results/networks/none/fmcw_f2/ens.pt": {
+  "bytes": 28697739,
+  "sha256": "1ff46fb6924bb3f1d03922b41ca507b352890be90c096574b407912f2089d2d0"
+ },
+ "results/networks/none/fmcw_f3/der.pt": {
+  "bytes": 5744045,
+  "sha256": "a2a6c5961dbac56bf7f701acb62e88c4bca3c40fccb7bb60c932d0bf754126ba"
+ },
+ "results/networks/none/fmcw_f3/ens.pt": {
+  "bytes": 28697739,
+  "sha256": "4f2450758811d7b43f3632dbf5911cd9f1424cc025db5f11733113b36ca34089"
+ },
+ "results/networks/none/fmcw_f4/der.pt": {
+  "bytes": 5744045,
+  "sha256": "5f56e2661a4d697f36b4a615490aa2e1c65585acb407bd43310be59a9f92e2ec"
+ },
+ "results/networks/none/fmcw_f4/ens.pt": {
+  "bytes": 28697739,
+  "sha256": "7514f5f6d2139290fee3007929ef6f2e63ba36e420dfab9bfd62aeadb2f0271b"
+ },
+ "results/networks/none/novelda_f0/der.pt": {
+  "bytes": 5744309,
+  "sha256": "5c1b90ab724a4a1425b5f4258ea6c7d637af23804866e3beed81ff7d26390926"
+ },
+ "results/networks/none/novelda_f0/ens.pt": {
+  "bytes": 28698987,
+  "sha256": "2d95259941c4bc858322f056e83a90109e73310289cdba4410e244bc663a6541"
+ },
+ "results/networks/none/novelda_f1/der.pt": {
+  "bytes": 5744309,
+  "sha256": "4b32ee4a983b02b631b5ca3b0766b89967a6d7f2c178407d0f7be60fd5f917be"
+ },
+ "results/networks/none/novelda_f1/ens.pt": {
+  "bytes": 28698987,
+  "sha256": "1e22f88d632ef33f750eba1ce0ac69f3cfbb463ac84be37177d77523875e4287"
+ },
+ "results/networks/none/novelda_f2/der.pt": {
+  "bytes": 5744309,
+  "sha256": "7d5c6177642bd84c678b9c2ae294234270f0717e3b0706de3e084fbc9b57429c"
+ },
+ "results/networks/none/novelda_f2/ens.pt": {
+  "bytes": 28698987,
+  "sha256": "dcd6b000fe524438fe56f2a5daaae0e261c4952e1bc99a25c7b2dfb4ca71342f"
+ },
+ "results/networks/none/novelda_f3/der.pt": {
+  "bytes": 5744309,
+  "sha256": "99b432397d251bde42d9c882b7b2df8ec0903cbe152ed6ad2629b43d3421d9a0"
+ },
+ "results/networks/none/novelda_f3/ens.pt": {
+  "bytes": 28698987,
+  "sha256": "b4773fbd9f574582614bff11e0abc82495c6a5f2ba77294401af3623ab7dad03"
+ },
+ "results/networks/none/novelda_f4/der.pt": {
+  "bytes": 5744309,
+  "sha256": "c29b92d46b7b9772b335e4aac19ad57b0a376c72e144aa5399552d4765c357d9"
+ },
+ "results/networks/none/novelda_f4/ens.pt": {
+  "bytes": 28698987,
+  "sha256": "95172bb57c876e5390d45a5d74e4c2a0f3f752fb24069ef56f41ed2f2f79a3d9"
+ },
+ "results/networks/none/umain_f0/der.pt": {
+  "bytes": 5744133,
+  "sha256": "dcd98027f4fc37ffa4b9182bd34272d554486093f7dfa6add8a05730648947e7"
+ },
+ "results/networks/none/umain_f0/ens.pt": {
+  "bytes": 28698155,
+  "sha256": "8eb8c57083194b365643b4415df4ef7b2964287042a1ada61c9fca0a992c9da9"
+ },
+ "results/networks/none/umain_f1/der.pt": {
+  "bytes": 5744133,
+  "sha256": "bf5c6cf0a4eebfc5f54ea5286c73a6742a3dac0cb2e166c0cb6525c9cf0c33b4"
+ },
+ "results/networks/none/umain_f1/ens.pt": {
+  "bytes": 28698155,
+  "sha256": "655e86833d0e34f248c53d392f7ac607c824b52278575953595495b51e50c236"
+ },
+ "results/networks/none/umain_f2/der.pt": {
+  "bytes": 5744133,
+  "sha256": "0ab991eafefe2360c6a6034ca09c150ee192754627701b3279688eec493b0b51"
+ },
+ "results/networks/none/umain_f2/ens.pt": {
+  "bytes": 28698155,
+  "sha256": "871b4fcc108df304b8cee5e08aa502b65df361c8c1af4f5f9e53d70d6140cd30"
+ },
+ "results/networks/none/umain_f3/der.pt": {
+  "bytes": 5744133,
+  "sha256": "5d2b1092b8bba424111c7dfb28516ae321f1f6ddad79ab03a4da702ef02e3155"
+ },
+ "results/networks/none/umain_f3/ens.pt": {
+  "bytes": 28698155,
+  "sha256": "4f30a36a47bca6e6bb0b4b0ac88c71f62f49f3b87e2cabb79574a739101c9f71"
+ },
+ "results/networks/none/umain_f4/der.pt": {
+  "bytes": 5744133,
+  "sha256": "67920584c8d5fee447c9afd09352b8c68bce44c29fe3a6d70d559c7168ec9e9e"
+ },
+ "results/networks/none/umain_f4/ens.pt": {
+  "bytes": 28698155,
+  "sha256": "22a7aa7d2bb33436243ad8fa1b9660c6948e5f2883d6c6b07b7cf7ee6f5bb625"
+ },
+ "results/hr_networks/none_f0/model.pt": {
+  "bytes": 1337043,
+  "sha256": "5df3759cd99db1fb1a1d865723890e204afae93803d57cb799baf23656cbf445"
+ },
+ "results/hr_networks/none_f1/model.pt": {
+  "bytes": 1337043,
+  "sha256": "306309b96f5fbb1c97bffd44fcf6c8cce6da04c2bf8870182d62130d9421ff67"
+ },
+ "results/hr_networks/none_f2/model.pt": {
+  "bytes": 1337043,
+  "sha256": "ddbea6dc693e4d51c9c21f217fedd44cf4e23222e73c47dcd4398d9e80a7e1ee"
+ },
+ "results/hr_networks/none_f3/model.pt": {
+  "bytes": 1337043,
+  "sha256": "5963de3f05bd60e7782eef0e70cf338a2ec824b9f7009b7f5a917d56ea988413"
+ },
+ "results/hr_networks/none_f4/model.pt": {
+  "bytes": 1337043,
+  "sha256": "f7c84ec47a173ee340a6de5a3d5d2e0c098edb0875047ca81f42f106d121435d"
+ },
+ "results/hr_networks/prior_f0/model.pt": {
+  "bytes": 1337235,
+  "sha256": "9e3a62af04d1d621829fa28c0b0241c09dd947d2dbd7894284ba89075c8b3ba5"
+ },
+ "results/hr_networks/prior_f1/model.pt": {
+  "bytes": 1337299,
+  "sha256": "90af29a03dccf84c6f85c9083635521b6ae87321137033c0225479a686f82328"
+ },
+ "results/hr_networks/prior_f2/model.pt": {
+  "bytes": 1337299,
+  "sha256": "73f944d526bcc9465ab1072b0020b3237f1f91ca39c0aa442aa0f98d981b10fc"
+ },
+ "results/hr_networks/prior_f3/model.pt": {
+  "bytes": 1337299,
+  "sha256": "3d4f408f1c2e0a85fd2df6f97f6968346706662666369f17cdc1c729c6fd7aab"
+ },
+ "results/hr_networks/prior_f4/model.pt": {
+  "bytes": 1337299,
+  "sha256": "57ce21159bda0f27545442a7360290dd2d5fb99372eee4cd67d5824bb84b31b7"
+ }
+}

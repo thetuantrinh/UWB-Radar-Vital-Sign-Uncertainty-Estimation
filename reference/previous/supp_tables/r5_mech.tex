@@ -1,0 +1,28 @@
+\begin{table}[!htb]
+\caption{\rev{Which radar property explains the radar-specific sensitivity? Classical RR MAE (br/min, best case). Novelda made SNR-matched to UMAIN by thermal noise (10 and 5\,dB) or clutter-matched by static clutter (16\,dB raises the median $|\bar z_{k_0}|/\sqrt P$ from 2.0 to 6.1 (20\,dB: 9.0; UMAIN 6.8)) before the degradation, compared with UMAIN itself. Bottom: within-radar Spearman correlation of the per-window error increase with the clutter ratio $\log|\bar z_{k_0}|/\sqrt P$ and with a window SNR proxy (dynamic chest power over the 5--9.5-Hz floor).}}\label{tab:mech}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+{\revcolor\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Novelda} & UMAIN \\ \cmidrule(lr){2-5}
+Degradation & native & $+$thermal 10 & $+$thermal 5 & $+$clutter 16 & native \\ \midrule
+none & 0.84 & 0.86 & 0.95 & 0.84 & 1.14 \\
+vibration 0.3\,mm & 1.24 & 1.18 & 1.05 & 3.35 & 3.10 \\
+vibration 1\,mm & 3.93 & 3.78 & 3.63 & 6.39 & 5.11 \\
+body motion 2\,mm & 1.84 & 2.11 & 1.94 & 2.40 & 3.22 \\
+gain drift 0.2 & 1.83 & 1.73 & 1.63 & 2.03 & 3.21 \\
+phase drift 0.3 & 1.63 & 1.56 & 1.67 & 1.43 & 3.54 \\
+\bottomrule
+\end{tabular}}\\[6pt]
+{\revcolor\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Novelda} & \multicolumn{2}{c}{UMAIN} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Degradation & clutter & SNR & clutter & SNR \\ \midrule
+thermal 0\,dB & -0.01 & +0.08 & -0.02 & +0.03 \\
+gain drift 0.2 & +0.34 & -0.31 & +0.49 & -0.35 \\
+phase drift 0.3 & +0.21 & -0.09 & +0.46 & -0.33 \\
+vibration 1\,mm & +0.46 & -0.41 & +0.36 & -0.32 \\
+body motion 2\,mm & +0.35 & -0.26 & +0.42 & -0.37 \\
+\bottomrule
+\end{tabular}}
+\end{table}

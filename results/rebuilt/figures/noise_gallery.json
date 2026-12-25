@@ -1,0 +1,54 @@
+{
+ "window": 26,
+ "seed": 3,
+ "clean": {
+  "level": 0,
+  "sd_mm": 1.2843308448791504,
+  "r_with_clean": 1.0
+ },
+ "thermal": {
+  "level": 0,
+  "sd_mm": 3.8342113494873047,
+  "r_with_clean": 0.8048027532896654
+ },
+ "impulsive": {
+  "level": 0.03,
+  "sd_mm": 5.972881317138672,
+  "r_with_clean": 0.42686025891551893
+ },
+ "interference": {
+  "level": 0,
+  "sd_mm": 4.282392978668213,
+  "r_with_clean": 0.5971233883391197
+ },
+ "phase_noise": {
+  "level": 0.3,
+  "sd_mm": 2.415029764175415,
+  "r_with_clean": 0.9609372264802524
+ },
+ "gain_drift": {
+  "level": 0.5,
+  "sd_mm": 2.8044869899749756,
+  "r_with_clean": 0.9064461775700376
+ },
+ "frame_loss": {
+  "level": 0.2,
+  "sd_mm": 1.2975963354110718,
+  "r_with_clean": 0.989799460040184
+ },
+ "moving_clutter": {
+  "level": 1,
+  "sd_mm": 2.8389828205108643,
+  "r_with_clean": 0.9705772782419224
+ },
+ "body_motion": {
+  "level": 2,
+  "sd_mm": 1.8618494272232056,
+  "r_with_clean": 0.8973967676765663
+ },
+ "vibration_rr": {
+  "level": 1,
+  "sd_mm": 2.0253920555114746,
+  "r_with_clean": 0.9745231491412015
+ }
+}

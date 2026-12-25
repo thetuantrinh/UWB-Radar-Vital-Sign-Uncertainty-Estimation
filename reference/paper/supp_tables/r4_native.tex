@@ -1,0 +1,35 @@
+\begin{table}[!htb]
+\caption{Top: native post-integration SNR of the chest bin (dynamic chest power over the slow-time noise floor
+estimated in 5--9.5\,Hz; dB, median (10th percentile), all windows at each distance), on the same scale as the thermal degradation of Table~\ref{M-tab:noise} of
+the main paper. On FMCW, a static reflector at least three bins from the chest drifts by a median
+0.94\,rad/$\sqrt{\mathrm s}$ (phase; SD of the phase changes over 10\,s, divided by $\sqrt{10\,\mathrm s}$) and 0.24 relative SD in
+0.01--0.3\,Hz (gain), both including noise and any reflector motion. In 40-s windows, this phase estimate reads 25\,\% too low for a pure
+random walk (simulated); corrected, it is about 1.3\,rad/$\sqrt{\mathrm s}$. Bottom: causal test of the leakage
+model, classical RR MAE (br/min, best case) when static clutter at 10--30\,dB over the chest power is added before
+gain or phase drift.}\label{tab:native}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Radar & 0.5\,m & 1.5\,m \\ \midrule
+Novelda & 26.1 (20.9) & 24.7 (19.8) \\
+UMAIN & 11.5 (0.9) & 6.7 ($-$2.6) \\
+FMCW & 17.4 (13.7) & 18.3 (14.6) \\
+\bottomrule
+\end{tabular}\\[4pt]
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Radar & Degradation & none & 10\,dB & 20\,dB & 30\,dB \\ \midrule
+Novelda & static clutter only & 0.84 & 0.84 & 0.84 & 0.84 \\
+ & + gain drift 0.1 & 0.98 & 1.13 & 1.74 & 2.85 \\
+ & + gain drift 0.2 & 1.83 & 1.79 & 2.42 & 3.30 \\
+ & + phase drift 0.1\,rad/$\sqrt{\mathrm s}$ & 0.89 & 0.98 & 1.08 & 1.71 \\
+ & + phase drift 0.3\,rad/$\sqrt{\mathrm s}$ & 1.63 & 1.28 & 1.79 & 3.40 \\ \midrule
+UMAIN & static clutter only & 1.14 & 1.14 & 1.14 & 1.14 \\
+ & + gain drift 0.1 & 2.58 & 2.46 & 2.65 & 3.35 \\
+ & + gain drift 0.2 & 3.21 & 3.09 & 3.17 & 3.56 \\
+ & + phase drift 0.1\,rad/$\sqrt{\mathrm s}$ & 2.06 & 1.81 & 1.89 & 2.63 \\
+ & + phase drift 0.3\,rad/$\sqrt{\mathrm s}$ & 3.54 & 3.30 & 3.08 & 4.02 \\
+\bottomrule
+\end{tabular}
+\end{table}

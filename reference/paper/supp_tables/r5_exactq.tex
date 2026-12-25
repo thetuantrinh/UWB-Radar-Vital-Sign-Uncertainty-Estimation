@@ -1,0 +1,22 @@
+\begin{table*}[!htb]
+\caption{Exact predictive quantiles (RR, all conditions, labelled test windows), computed from the saved outputs of the networks of the main paper. Raw: coverage and mean width of the 95\,\% interval from the Gaussian multiplier 1.96 and from the exact equal-tailed 2.5/97.5\,\% quantiles of the Laplace mixture $\frac1M\sum_m\mathrm{Laplace}(\mu_m,b_m)$ (ensemble, MC dropout) or the Student-$t$ (evidential); exact half-width in units of $\stot$ and its asymmetry $|(q_{97.5}-\hat y)-(\hat y-q_{2.5})|/(q_{97.5}-q_{2.5})$ (medians). Conformal: score $|e|/\stot$ (main paper) or $|e|$ divided by the exact one-sided half-width. Participant level, ensemble, exact quantiles (mean / min / number $<$0.90): Novelda raw 0.87 / 0.78 / 12, conformal 0.91 / 0.79 / 8; UMAIN raw 0.81 / 0.60 / 15, conformal 0.92 / 0.77 / 5; FMCW raw 0.83 / 0.53 / 11, conformal 0.88 / 0.52 / 8.}\label{tab:exactq}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+{\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Raw coverage} & \multicolumn{2}{c}{Raw width (br/min)} & \multicolumn{2}{c}{Exact interval} & \multicolumn{2}{c}{Conformal coverage (MPIW)} \\ \cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Radar & Method & MAE & Gauss. & exact & Gauss. & exact & half-width & asym. & $|e|/\stot$ & exact score \\ \midrule
+Novelda & Ensemble & 1.91 & 0.87 & 0.88 & 7.3 & 7.2 & 2.01$\stot$ & 0.032 & 0.91 (9.4) & 0.91 (9.2) \\
+ & MC dropout & 1.99 & 0.81 & 0.82 & 6.0 & 6.4 & 2.08$\stot$ & 0.010 & 0.92 (11.4) & 0.92 (11.3) \\
+ & Evidential & 1.96 & 0.71 & 0.69 & 5.2 & 4.5 & 1.89$\stot$ & 0.000 & 0.91 (13.7) & 0.92 (12.7) \\
+\midrule
+UMAIN & Ensemble & 2.38 & 0.82 & 0.81 & 8.0 & 7.6 & 1.92$\stot$ & 0.042 & 0.92 (12.1) & 0.92 (11.5) \\
+ & MC dropout & 2.51 & 0.73 & 0.75 & 6.3 & 6.6 & 2.05$\stot$ & 0.015 & 0.93 (14.1) & 0.93 (13.9) \\
+ & Evidential & 2.52 & 0.50 & 0.50 & 3.8 & 3.7 & 1.96$\stot$ & 0.000 & 0.92 (15.4) & 0.92 (15.1) \\
+\midrule
+FMCW & Ensemble & 2.81 & 0.86 & 0.84 & 10.8 & 10.1 & 1.87$\stot$ & 0.046 & 0.88 (12.9) & 0.88 (12.3) \\
+ & MC dropout & 2.98 & 0.69 & 0.71 & 7.3 & 7.8 & 2.08$\stot$ & 0.006 & 0.90 (14.5) & 0.90 (14.3) \\
+ & Evidential & 3.15 & 0.42 & 0.42 & 4.1 & 4.1 & 1.97$\stot$ & 0.000 & 0.90 (16.1) & 0.90 (16.0) \\
+\bottomrule
+\end{tabular}}
+\end{table*}

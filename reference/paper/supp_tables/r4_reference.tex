@@ -1,0 +1,27 @@
+\begin{table}[!htb]
+\caption{RR reference. Top: agreement of the two reference rates (depth camera minus PPG modulation, br/min) on
+all windows, on the windows accepted by Eq.~(\ref{M-eq:rrlabel}) of the main paper and on the rejected ones. Bottom: RR MAE against
+the depth camera alone (br/min) of the deep ensemble, the classical FFT estimator and the constant, on all windows
+and on the rejected windows. Accepted labels: 8.2--28.7\,br/min (8.2: band-edge artefact, Section~\ref{sup:acq}), mean 16.6, SD 3.8,
+15\,\% below 12 and 20\,\% above 20\,br/min; median within-person SD 3.0\,br/min (HR:
+4.1\,bpm).}\label{tab:reference}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Windows & $N$ & bias & 95\,\% LoA & MAE \\ \midrule
+all & 10{,}089 & $-$0.72 & $\pm$10.89 & 3.88 \\
+accepted & 5{,}370 & $-$0.02 & $\pm$2.36 & 0.85 \\
+rejected & 4{,}719 & $-$1.52 & $\pm$15.58 & 7.34 \\
+\bottomrule
+\end{tabular}\\[4pt]
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{all windows} & \multicolumn{3}{c}{rejected windows} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Radar & ens. & cls. & const. & ens. & cls. & const. \\ \midrule
+Novelda & 3.31 & 3.56 & 4.09 & 4.77 & 5.45 & 4.99 \\
+UMAIN & 3.58 & 4.02 & 4.09 & 4.84 & 5.54 & 4.99 \\
+FMCW & 3.78 & 4.24 & 4.09 & 4.80 & 4.81 & 4.99 \\
+\bottomrule
+\end{tabular}
+\end{table}

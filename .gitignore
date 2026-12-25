@@ -27,8 +27,21 @@ data/*.csv
 data/folds/
 data/iq/
 data/check/
-runs/
-runs_*/
+/runs/
+/runs_uncertainty/
+/runs_dualuq*/
+# participant-level records and contents of the release archives (see data/README.md)
+results/*.npz
+results/hr_networks/*/preds.npz
+results/networks/none/
+results/networks/noise/
+results/networks/logs/
+results/networks/leakage_*.npz
+results/networks/summary/*.csv
+results/networks/summary/*.npz
+results/rebuilt/figures/dataset.json
+results/rebuilt/figures/hr_person.json
+reproduce_out/
 logs/
 *.zip
 *.pt
@@ -36,7 +49,7 @@ logs/
 
 # LaTeX / manuscript build artifacts
 manuscript*/
-paper/
+/paper/
 *.aux
 *.bbl
 *.blg

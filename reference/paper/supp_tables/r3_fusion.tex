@@ -1,0 +1,19 @@
+\begin{table*}[!htb]
+\caption{RR fusion baselines (best case, br/min): network ensembles of the three radars fused by the plain mean, the median, the mean of the two UWB radars, the single radar with the lowest validation-subject MAE in each fold (Novelda in every fold) and inverse-variance weights (ivw); classical estimators: Novelda alone, UWB mean, and SNR$^2$-weighted mean of the three radars. Rows: no radar degraded, or one radar degraded at the most severe level (mean over the 17 degradations), and four individual cases.}\label{tab:fusionbase}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+{\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Degraded radar & mean & median & UWB mean & val.\ pick & ivw & cls.\ Novelda & cls.\ UWB mean & cls.\ SQI-w. \\ \midrule
+none (clean) & 1.24 & 1.10 & 1.08 & 1.05 & 0.98 & 0.84 & 0.92 & 1.09 \\
+Novelda & 1.57 & 1.38 & 1.62 & 2.34 & 1.29 & 1.82 & 1.34 & 1.42 \\
+UMAIN & 1.49 & 1.30 & 1.52 & 1.05 & 1.31 & 0.84 & 1.43 & 1.45 \\
+FMCW & 1.45 & 1.17 & 1.08 & 1.05 & 1.03 & 0.84 & 0.92 & 1.39 \\
+\midrule
+\quad Novelda: vibration (RR) & 2.09 & 1.71 & 2.50 & 4.36 & 2.23 & 5.74 & 3.10 & 3.40 \\
+\quad UMAIN: gain drift & 2.05 & 1.68 & 2.42 & 1.05 & 2.42 & 0.84 & 2.06 & 1.88 \\
+\quad Novelda: thermal & 1.88 & 1.52 & 2.21 & 3.88 & 1.48 & 1.16 & 1.00 & 1.17 \\
+\quad FMCW: vibration (RR) & 1.89 & 1.19 & 1.08 & 1.05 & 1.21 & 0.84 & 0.92 & 4.08 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

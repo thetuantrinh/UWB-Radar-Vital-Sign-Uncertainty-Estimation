@@ -5,98 +5,76 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C.svg)](https://pytorch.org/)
-[![Status: Part 1 Released](https://img.shields.io/badge/Release-Part%201%20Published-2ea44f.svg)](#-release-roadmap)
 
-This repository contains the official benchmark and physical degradation library (**RadarNoiseBench**) for contactless vital-sign estimation and uncertainty quantification across three radar architectures:
-- **FMCW 79 GHz** (TI AWR1243 + DCA1000, $\lambda = 3.8\text{ mm}$)
-- **Novelda 7.25 GHz IR-UWB** ($\lambda = 41.4\text{ mm}$)
-- **UMAIN 4.60 GHz IR-UWB** ($\lambda = 65.2\text{ mm}$)
+Code and results (**RadarNoiseBench**) of the paper. Three radars recorded 17 adults under
+12 conditions: an **FMCW radar at 79 GHz** (TI AWR1243 + DCA1000) and two **IR-UWB radars** (Novelda, 7.25 GHz; UMAIN, 4.60 GHz).
+Seventeen degradation models with 77 levels are applied to the complex slow-time IQ signal (16 range bins x 800 frames at 20 Hz)
+before demodulation. A classical estimator with a signal-quality index is compared with MC dropout, deep ensembles and evidential
+regression, on participants who were not used for training or calibration.
 
-All signals are kept at the **complex slow-time IQ level** (`16 range bins × 800 frames @ 20 Hz`) extracted from the **TIM 2026 Multi-Radar Vital-Sign Dataset** ([`NguyenVanKhai2412/Camera-UWB_Radars-Fusion-VitalEstimation`](https://github.com/NguyenVanKhai2412/Camera-UWB_Radars-Fusion-VitalEstimation.git)), so that receiver, oscillator, timing, scene, and subject impairments can be injected **physically before demodulation**, anchored to each window's native dynamic chest-motion power $P = \operatorname{mean}_t |z_{k_0}(t) - \bar{z}_{k_0}|^2$.
+![Graphical abstract](assets/graphical_abstract.png)
 
----
-
-## 🗺️ Release Roadmap
-
-This repository is organized into modular release stages accompanying our manuscript (*Dual Uncertainty Quantification for Multi-Radar Respiration and Heart-Rate Estimation Under Controlled IQ-Level Degradations*):
-
-| Component | Module / Path | Status |
-|---|---|---|
-| **Base Multimodal Dataset (TIM 2026)** | [`Camera-UWB_Radars-Fusion-VitalEstimation`](https://github.com/NguyenVanKhai2412/Camera-UWB_Radars-Fusion-VitalEstimation.git) | ✅ **Available** |
-| **Part 1: Controlled IQ-Level Degradation Library & Classical Survey** | [`radarnoise/`](radarnoise/), [`examples/`](examples/), [`scripts/`](scripts/), [`results/REPORT.md`](results/REPORT.md) | ✅ **Published** |
-| **Part 2: Multi-Radar Cardiac Processing (`p6`/`p4h`), Quality Gate & `HRSpecNet`** | `radarnoise/cardiac.py`, `radarnoise/hrnet.py`, `radarnoise/train_hr.py` | 🚧 **Coming soon!** |
-| **Part 3: Dual Uncertainty Quantification (Aleatoric + Epistemic + Conformal + Multi-Radar Fusion)** | `radarnoise/uncertainty_model.py`, `radarnoise/train_uncertainty.py`, `scripts/dual_uq.py` | 🚧 **Coming soon!** |
-| **Preprocessed Slow-Time IQ Windows (`*_w40_s2.npz`) & Trained Checkpoints** | [`data/`](data/) (17 subjects `S01`–`S17`, 12 conditions, 10,089 windows/radar) | 🚧 **Coming soon!** |
-
-> 💡 **Run Immediately Without Waiting for the Full Preprocessed IQ Windows:**
-> [`radarnoise/data.py`](radarnoise/data.py) includes a built-in physical synthetic IQ generator (`synthetic_windows()`), so [`examples/quickstart.py`](examples/quickstart.py) and [`scripts/check_pipeline.py`](scripts/check_pipeline.py) run out-of-the-box on CPU right after cloning!
+The recordings come from the TIM 2026 multi-radar dataset
+([`Camera-UWB_Radars-Fusion-VitalEstimation`](https://github.com/NguyenVanKhai2412/Camera-UWB_Radars-Fusion-VitalEstimation)).
 
 ---
 
-## 📦 Repository Structure (Part 1)
+## Repository structure
 
-```text
-UWB-Radar-Vital-Sign-Uncertainty-Estimation/
-├── README.md                        # Overview, benchmark tables, and release roadmap
-├── requirements.txt                 # Python dependencies (numpy, scipy, torch, matplotlib)
-├── LICENSE                          # MIT License
-├── assets/                          # Degradation curves for RR and HR across 3 radars
-│   ├── degradation_rr.png
-│   └── degradation_hr.png
-├── data/
-│   ├── README.md                    # Dataset schema and download instructions (Coming soon!)
-│   └── splits.json                  # Subject-disjoint 5-fold cross-validation splits (S01–S17)
-├── radarnoise/                      # Part 1 Python package
-│   ├── __init__.py
-│   ├── constants.py                 # Sensor parameters (FMCW 79 GHz, Novelda 7.25 GHz, UMAIN 4.6 GHz)
-│   ├── data.py                      # load(), subject-disjoint split(), and synthetic_windows()
-│   ├── demod.py                     # PyTorch IQ -> displacement (mm): Kåsa circle-fit arctan & UWB projection
-│   ├── dsp.py                       # Reference NumPy/SciPy signal-processing routines
-│   ├── noise.py                     # 17 physical IQ-level degradations across 5 families (NOISES registry)
-│   ├── noise_v2.py                  # Body-only motion & common-mode clutter phase reference extensions
-│   ├── estimators.py                # Classical FFT/ACF estimators (chest, best-SNR, 16-bin avg) & spectral SQI
-│   ├── survey.py                    # Noise × level × estimator benchmark survey runner
-│   └── report.py                    # Survey -> results/REPORT.md + degradation figures
-├── examples/
-│   └── quickstart.py                # 5-minute interactive tour (auto-falls back to synthetic IQ windows)
-├── scripts/
-│   ├── check_pipeline.py            # Verifies all 17 noises × 77 levels + demodulation + estimators on CPU
-│   └── check_demod.py               # Verifies batched PyTorch demodulation against NumPy DSP reference
-└── results/
-    ├── REPORT.md                    # Complete Part 1 classical survey tables across all 3 radars
-    └── figs/
-        ├── degradation_rr.png
-        └── degradation_hr.png
+```
+radarnoise/     Python package: degradation models, demodulation, classical estimators, heart-rate chain, networks
+experiments/    training, evaluation, tables and figures of the paper
+scripts/        reproduce_all.sh, checks of the signal processing, heart-rate selection, unpacking of release archives
+examples/       quick start on synthetic signals
+tests/          fast tests on synthetic signals
+data/           participants of each fold; description of the data files
+results/        aggregate results, rebuilt tables and figures, logs of the heart-rate networks
+reference/      tables and figures as printed in the paper, used for the comparison
+docs/           reproduction guide, description and checksums of the trained networks
 ```
 
----
+## Availability
 
-## 🚀 Quickstart
+| Part | Where | Status |
+|---|---|---|
+| Code, folds, aggregate results, printed tables and figures | this repository | available |
+| Predictions of the 90 main networks and of the 90 trained with noise, settings, training logs | `predictions.zip` (264 MB) | not yet published |
+| Weights of these networks and of the 10 heart-rate networks ([`docs/CHECKPOINTS.md`](docs/CHECKPOINTS.md)) | `networks.zip` (1.05 GB) | not yet published |
+| Heart-rate spectra of every window | `heart_rate_spectra.zip` (98 MB) | not yet published |
+| Labels, conditions and stored estimates of every window (participant records) | [`data/README.md`](data/README.md) | not yet published |
+| IQ windows | [`data/README.md`](data/README.md) | not part of the release |
 
-### 1. Installation
+Participants appear only as codes `S01`-`S17`.
+
+## Quick start
 
 ```bash
 git clone https://github.com/thetuantrinh/UWB-Radar-Vital-Sign-Uncertainty-Estimation.git
 cd UWB-Radar-Vital-Sign-Uncertainty-Estimation
-pip install -r requirements.txt
+pip install -e ".[dev]"
+python -m pytest                            # CPU, synthetic signals
 ```
 
-### 2. Run the 5-Minute Tour & Pipeline Sanity Checks (CPU)
-
-Works immediately out-of-the-box using built-in synthetic IQ windows (or automatically loads `data/{radar}_w40_s2.npz` when placed in `data/`):
+### 1. Rebuild the tables and figures of the paper
 
 ```bash
-# Quick tour: compare clean vs. body_motion @ 2.0 mm on Novelda IR-UWB
-python examples/quickstart.py --radar novelda --noise body_motion --level 2.0
-
-# Verify all 17 IQ-level noise models (77 severity levels) across FMCW, Novelda, and UMAIN
-python scripts/check_pipeline.py
-
-# Verify PyTorch batched demodulation vs. NumPy reference DSP
-python scripts/check_demod.py
+python scripts/unpack_release.py predictions.zip networks.zip heart_rate_spectra.zip    # once the archives are available
+bash scripts/reproduce_all.sh                                                           # results in reproduce_out/new, one log per step
 ```
 
-### 3. Inject Physical IQ-Level Degradations in Python
+The script compares every rebuilt table row and figure with the printed ones, and skips the steps whose data are missing. With this
+repository alone it checks the signal processing and rebuilds the table of radar-specific sensitivity; every other table needs the files
+marked "not yet published". Details: [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
+
+### 2. Try the degradation models on synthetic signals (no download)
+
+```bash
+python examples/quickstart.py --radar novelda --noise body_motion --level 2.0
+python scripts/check_pipeline.py            # all 17 models and 77 levels on the three radars
+python scripts/check_demod.py               # PyTorch demodulation against the NumPy reference
+```
+
+### 3. Apply a degradation in Python
 
 ```python
 import torch
@@ -122,7 +100,7 @@ preds = estimate(disp_mm.float(), FS_OUT, k0)     # {'rr_fft_snr', 'hr_fft_snr',
 
 ---
 
-## 🔬 Part 1: Controlled IQ-Level Degradation Taxonomy (`radarnoise/noise.py`)
+## Degradation models (`radarnoise/noise.py`)
 
 All 17 impairments (77 severity levels, plus 3 observation window lengths in `survey.py`) are applied directly to the complex slow-time matrix $Z \in \mathbb{C}^{B \times 16 \times L}$ **before** demodulation. Noise powers are anchored to each window's dynamic chest-bin power $P = \operatorname{mean}_t |z_{k_0}(t) - \bar{z}_{k_0}|^2$:
 
@@ -149,45 +127,39 @@ All 17 impairments (77 severity levels, plus 3 observation window lengths in `su
 
 ---
 
-## 📊 Key Benchmark Results (Part 1 Classical Survey)
+## Main results
 
-Evaluated under **strictly subject-disjoint 5-fold cross-validation** across 17 unseen subjects (`S01`–`S17`, 824 best-case windows at 0.5 m, facing, still; 10,089 total windows across all 12 conditions). Full tables are in [`results/REPORT.md`](results/REPORT.md).
+Respiration rate (RR) is compared with a concordant but indirect reference (depth camera and finger PPG agree within 3 br/min). It
+exists for 53 % of all windows and 65 % of the best-case windows. All degradation levels are simulated stress levels, not measured
+hardware limits.
 
-### Clean Accuracy on Unseen Subjects (Best-Case Windows)
+| RR, all conditions, 17 unseen participants | Novelda | UMAIN | FMCW |
+|---|---|---|---|
+| Classical estimator, MAE (br/min) | 1.78 | 2.56 | 3.65 |
+| Deep ensemble, MAE (br/min) | 1.91 | 2.38 | 2.81 |
+| Constant (training mean), MAE (br/min) | 3.21 | 3.21 | 3.21 |
+| Classical estimator, best case (0.5 m, facing, still) | 0.84 | 1.14 | 2.84 |
 
-| Metric | Novelda (7.25 GHz UWB) | UMAIN (4.60 GHz UWB) | FMCW (79 GHz) | Constant Baseline (Train Mean) |
-|---|---|---|---|---|
-| **RR Clean MAE (breaths/min)** | **0.84** (92% $\le 2$) | **1.14** (86% $\le 2$) | 2.84 (58% $\le 2$) | 2.74 (43% $\le 2$) |
-| **HR Clean MAE (bpm, single-bin)** | 14.61 (26% $\le 5$) | 19.01 (19% $\le 5$) | 16.42 (25% $\le 5$) | **8.35** (42% $\le 5$) |
+- **Largest errors:** breathing-band vibration and phase drift, followed by common-mode body motion and gain drift.
+- **Uncertainty on clean UWB data:** the classical signal-quality index ranked errors similarly to or better than the ensemble on the
+  tested measures, but its 95 % intervals were 31-49 % wider.
+- **Missed degradations:** on UWB, both approaches flagged phase drift and missed breathing-band vibration and gain drift. Coverage of
+  the ensemble intervals fell from 96 % to 57 % under 3-mm vibration (best case, mean of the three radars).
+- **Heart rate:** the radar-only chain had an MAE of 7.61 bpm and the population mean 8.29 bpm; the evaluated methods did not
+  demonstrate reliable heart-rate estimation in this cohort. One labelled enrolment window lowers the MAE to 4.37 bpm.
 
-### Degradation Curves Across 17 Physical Impairments
+Classical RR and HR errors against the level of each degradation (every estimator: [`results/REPORT.md`](results/REPORT.md)):
 
-#### Respiration Rate (RR) Degradation
-![RR Degradation Curves](assets/degradation_rr.png)
-
-#### Heart Rate (HR) Degradation
-![HR Degradation Curves](assets/degradation_hr.png)
-
-### Summary of Findings (Part 1)
-1. **Respiration Rate (RR):** Novelda (`0.84 br/min`) and UMAIN (`1.14 br/min`) approach the inter-reference agreement (`0.85 br/min` between depth camera and PPG). RR breaks down primarily under **breathing-band vibration** ($\ge 1\text{ mm}$ on Novelda, $\ge 0.3\text{ mm}$ on UMAIN), **gain drift**, **phase noise** (UMAIN from $0.03\text{ rad}/\sqrt{\text{s}}$), **body motion**, and **short windows** ($\le 20\text{ s}$).
-2. **Clutter-Leakage Mechanism:** Linear UWB demodulation is invariant to pure static clutter by construction, whereas gain drift and phase drift leak into the displacement proportional to the static-to-dynamic clutter ratio $\eta = |\bar{z}_{k_0}| / \sqrt{P}$ (median $\eta = 2.0$ on Novelda vs. $6.8$ on UMAIN).
-3. **Harmless Impairments for RR:** Quantization down to 6 bits, timing jitter up to 20 ms, burst frame loss up to 40% (with zero-order hold), IQ imbalance, and multipath have negligible effect on UWB RR estimation.
-4. **Single-Bin Heart Rate (HR):** No single-bin classical estimator beats the training-subject population mean (`8.35 bpm`) on unseen subjects (`14.6–19.0 bpm`), motivating the multi-radar cardiac processing chain in **Part 2**.
+![RR degradation curves](assets/degradation_rr.png)
+![HR degradation curves](assets/degradation_hr.png)
 
 ---
 
-## 🚧 Coming Soon! (Parts 2 & 3 + Full Dataset)
+## Citation and licence
 
-### Part 2: Multi-Radar Cardiac Processing Chain & Personalised Enrolment *(Coming soon!)*
-- **Breathing Harmonic Regression & Cross-Bin PCA:** Least-squares removal of 12 respiratory harmonics per bin followed by spatial PCA and Welch spectral estimation.
-- **Dual Spectral Chains (`p6` & `p4h`):** Velocity-weighted harmonic sum (`p6`) for normal/fast heart rates and unweighted harmonic sum (`p4h`) for slow heart rates ($<60\text{ bpm}$).
-- **Quality Gate & Personalised Enrolment Rule:** Reduces 17-subject HR MAE from `15.8 bpm` to **`7.61 bpm`** (`7.09 bpm` best-case) label-free, and **`4.39 bpm`** (`3.99 bpm` best-case) with a single enrolment window (`HRSpecNet` + rule).
+Please cite the paper; [`CITATION.cff`](CITATION.cff) holds the reference.
+The code is under the MIT licence ([`LICENSE`](LICENSE)).
 
-### Part 3: Dual Uncertainty Quantification & Multi-Radar Fusion *(Coming soon!)*
-- **Learned Aleatoric & Epistemic Decomposition:** Dilated residual 1D CNN (`RadarUncertaintyNet`) with **MC-Dropout**, **Deep Ensembles**, and **Deep Evidential Regression (DER)** trained with $\beta$-NLL loss, plus **Split Conformal Prediction** recalibration.
-- **Silent Failure Discovery:** Demonstrates that while epistemic uncertainty detects out-of-distribution receiver/scene corruptions (AUROC `0.70–0.88`), **in-band breathing-like degradations (`vibration_rr`, `gain_drift`) evade all learned UQ methods** (AUROC $\approx 0.50$, conformal coverage dropping from `97%` to `55%`), and compares learned UQ against the free classical spectral SQI ($1/\text{SNR}$).
-- **Inverse-Variance Multi-Radar Fusion:** ReducesRR error by `16–26%` over uniform averaging when one radar is degraded.
-
-## 📬 Contact
+## Contact
 **Minhhuy Le** (`huy.leminh@phenikaa-uni.edu.vn`)
 - Faculty of Electrical and Electronic Engineering & Intelligent Communication System Laboratory (ICSLab), Phenikaa University, Hanoi, Vietnam.

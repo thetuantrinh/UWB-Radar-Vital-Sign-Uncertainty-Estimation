@@ -1,0 +1,33 @@
+\begin{table}[!htb]
+\caption{RR breakdown level of the classical estimator on the UWB radars: first level whose MAE exceeds the
+constant ($\ell^*$) and first level whose subject-bootstrap lower 95\,\% bound of MAE $-$ MAE$_{\mathrm{const}}$
+exceeds zero ($\ell^*_{\mathrm b}$). Undefined for FMCW RR and for HR, where the clean MAE already exceeds the
+constant.\rev{ Novelda, vibration (RR) at 1\,mm: marginal, lower bound above zero in three of six draws
+(Table~\ref{tab:paired}).}}\label{tab:breakdown}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Novelda} & \multicolumn{2}{c}{UMAIN} \\
+Degradation & $\ell^*$ & $\ell^*_{\mathrm b}$ & $\ell^*$ & $\ell^*_{\mathrm b}$ \\ \midrule
+thermal & none & none & none & none \\
+quantization & none & none & none & none \\
+impulsive & none & none & none & none \\
+interference & none & none & none & none \\
+phase drift & 1.0 & 1.0 & 0.3 & 1.0 \\
+IQ imbalance & none & none & none & none \\
+gain drift & none & none & 0.2 & 0.5 \\
+frame loss & none & none & none & none \\
+timing jitter & none & none & none & none \\
+clock drift & none & none & none & none \\
+static clutter & none & none & none & none \\
+moving clutter & none & none & none & none \\
+slow-time echo & none & none & none & none \\
+range offset & none & none & none & none \\
+body motion (CM) & 5 & none & 2 & none \\
+vibration (HR) & none & none & none & none \\
+vibration (RR) & 1 & \rev{1} & 0.3 & 1 \\
+window crop & none & none & 10 & none \\
+\bottomrule
+\end{tabular}
+\end{table}

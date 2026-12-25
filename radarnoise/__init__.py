@@ -1,4 +1,4 @@
-"""RadarNoiseBench (Part 1): Controlled IQ-level physical degradations, demodulation, and classical vital-sign estimators."""
+"""RadarNoiseBench: IQ-level radar degradations, demodulation, vital-sign estimators and uncertainty networks."""
 
 from .constants import CONDITIONS, DEPTH_FS, FS_OUT, HR_BAND, PPG_FS, RADAR_ORDER, RADARS, RESP_BAND
 from .data import META, load, split, synthetic_windows
@@ -6,7 +6,7 @@ from .demod import demodulate, linear_mm, phase_mm
 from .estimators import estimate, signal_quality
 from .noise import NOISES, apply, dyn_power, random_noise
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 __all__ = [
     "CONDITIONS",
     "DEPTH_FS",

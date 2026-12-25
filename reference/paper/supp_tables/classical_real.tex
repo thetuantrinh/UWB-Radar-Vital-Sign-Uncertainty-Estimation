@@ -1,0 +1,48 @@
+\begin{table*}[!htb]
+\caption{Classical estimators per recording condition (clean; HR: all 10{,}089 windows, RR: the 5{,}370 windows with an RR label): MAE of every estimator and of the constant baseline (br/min for RR, bpm for HR).}\label{tab:classreal}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllcccccc@{}}
+\toprule
+Radar & Vital & Estimator & 0.5\,m & 1.5\,m & facing & turned 45$^\circ$ & still & phone use \\ \midrule
+Novelda & RR & rr\_acf\_chest & 2.34 & 3.02 & 2.32 & 2.79 & 2.33 & 3.05 \\
+ & RR & rr\_acf\_snr & 2.10 & 2.86 & 2.19 & 2.55 & 2.15 & 2.81 \\
+ & RR & rr\_fft\_avg & 1.54 & 2.23 & 1.81 & 1.87 & 1.48 & 2.33 \\
+ & RR & rr\_fft\_chest & 1.57 & 2.31 & 1.84 & 1.93 & 1.49 & 2.44 \\
+ & RR & rr\_fft\_snr & 1.45 & 2.19 & 1.72 & 1.81 & 1.42 & 2.25 \\
+ & RR & constant & 3.06 & 3.40 & 3.22 & 3.20 & 3.05 & 3.41 \\
+ & HR & hr\_acf\_chest & 19.40 & 20.15 & 19.79 & 19.77 & 20.75 & 18.81 \\
+ & HR & hr\_acf\_snr & 18.95 & 19.85 & 19.29 & 19.46 & 20.22 & 18.60 \\
+ & HR & hr\_fft\_avg & 16.11 & 15.93 & 14.82 & 16.62 & 16.30 & 15.75 \\
+ & HR & hr\_fft\_chest & 16.33 & 16.07 & 15.06 & 16.78 & 16.35 & 16.06 \\
+ & HR & hr\_fft\_snr & 15.62 & 15.96 & 14.68 & 16.34 & 15.77 & 15.80 \\
+ & HR & constant & 8.36 & 8.22 & 7.98 & 8.44 & 8.77 & 7.82 \\
+\midrule
+UMAIN & RR & rr\_acf\_chest & 4.15 & 4.77 & 3.73 & 4.74 & 4.22 & 4.69 \\
+ & RR & rr\_acf\_snr & 3.62 & 4.50 & 3.32 & 4.33 & 3.81 & 4.28 \\
+ & RR & rr\_fft\_avg & 2.49 & 3.06 & 2.73 & 2.75 & 2.31 & 3.31 \\
+ & RR & rr\_fft\_chest & 2.60 & 3.22 & 2.82 & 2.90 & 2.41 & 3.48 \\
+ & RR & rr\_fft\_snr & 2.35 & 2.83 & 2.48 & 2.61 & 2.15 & 3.10 \\
+ & RR & constant & 3.06 & 3.40 & 3.22 & 3.20 & 3.05 & 3.41 \\
+ & HR & hr\_acf\_chest & 17.97 & 19.10 & 18.99 & 18.31 & 18.91 & 18.17 \\
+ & HR & hr\_acf\_snr & 17.86 & 18.51 & 18.78 & 17.89 & 18.71 & 17.67 \\
+ & HR & hr\_fft\_avg & 20.54 & 24.05 & 20.77 & 23.07 & 23.54 & 21.09 \\
+ & HR & hr\_fft\_chest & 21.07 & 25.00 & 21.57 & 23.78 & 24.24 & 21.87 \\
+ & HR & hr\_fft\_snr & 20.08 & 23.20 & 20.19 & 22.38 & 22.44 & 20.88 \\
+ & HR & constant & 8.36 & 8.22 & 7.98 & 8.44 & 8.77 & 7.82 \\
+\midrule
+FMCW & RR & rr\_acf\_chest & 4.61 & 5.68 & 4.82 & 5.21 & 5.37 & 4.72 \\
+ & RR & rr\_acf\_snr & 4.26 & 5.07 & 4.35 & 4.74 & 4.92 & 4.22 \\
+ & RR & rr\_fft\_avg & 3.87 & 4.56 & 3.91 & 4.30 & 4.43 & 3.84 \\
+ & RR & rr\_fft\_chest & 3.51 & 4.61 & 3.84 & 4.08 & 4.14 & 3.83 \\
+ & RR & rr\_fft\_snr & 3.37 & 3.99 & 3.24 & 3.83 & 3.79 & 3.46 \\
+ & RR & constant & 3.06 & 3.40 & 3.22 & 3.20 & 3.05 & 3.41 \\
+ & HR & hr\_acf\_chest & 18.57 & 20.12 & 19.23 & 19.41 & 19.77 & 18.94 \\
+ & HR & hr\_acf\_snr & 18.29 & 19.33 & 18.70 & 18.87 & 19.02 & 18.61 \\
+ & HR & hr\_fft\_avg & 17.32 & 18.45 & 17.56 & 18.05 & 18.15 & 17.63 \\
+ & HR & hr\_fft\_chest & 15.64 & 17.62 & 16.29 & 16.81 & 17.20 & 16.08 \\
+ & HR & hr\_fft\_snr & 16.85 & 17.43 & 16.84 & 17.29 & 17.48 & 16.80 \\
+ & HR & constant & 8.36 & 8.22 & 7.98 & 8.44 & 8.77 & 7.82 \\
+\bottomrule
+\end{tabular}
+\end{table*}

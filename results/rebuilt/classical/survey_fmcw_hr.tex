@@ -1,0 +1,30 @@
+\begin{table*}[!htb]
+\caption{Complete classical survey, FMCW, HR: MAE (bpm) at every level (mild $\rightarrow$ severe),
+best-case test windows, estimator fixed on the \rev{participants not tested in the fold} (hr\_fft\_chest);
+bold = no better than the constant (8.35); $\ell^*$ undefined: the clean MAE already exceeds the constant.}\label{tab:surveyfmcwhr}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcl l@{}}
+\toprule
+Degradation & Clean & Level: MAE & $\ell^*$ \\ \midrule
+thermal & 16.42 & \textbf{20: 15.91}, \textbf{10: 16.99}, \textbf{5: 17.44}, \textbf{0: 17.21}, \textbf{$-$5: 17.00}, \textbf{$-$10: 16.30} & undefined \\
+quantization & 16.42 & \textbf{12: 16.24}, \textbf{10: 16.39}, \textbf{8: 16.17}, \textbf{6: 15.91}, \textbf{4: 15.94} & undefined \\
+impulsive & 16.42 & \textbf{0.001: 16.11}, \textbf{0.003: 16.10}, \textbf{0.01: 16.49}, \textbf{0.03: 17.02}, \textbf{0.1: 17.81} & undefined \\
+interference & 16.42 & \textbf{20: 16.49}, \textbf{10: 19.35}, \textbf{0: 19.49}, \textbf{$-$10: 32.18} & undefined \\
+phase drift & 16.42 & \textbf{0.01: 16.24}, \textbf{0.03: 15.91}, \textbf{0.1: 15.96}, \textbf{0.3: 16.39}, \textbf{1.0: 16.24} & undefined \\
+IQ imbalance & 16.42 & \textbf{0.05: 16.22}, \textbf{0.1: 15.89}, \textbf{0.2: 15.72}, \textbf{0.3: 15.64}, \textbf{0.5: 15.09} & undefined \\
+gain drift & 16.42 & \textbf{0.05: 16.04}, \textbf{0.1: 16.33}, \textbf{0.2: 16.53}, \textbf{0.5: 16.55} & undefined \\
+frame loss & 16.42 & \textbf{0.01: 16.31}, \textbf{0.05: 16.35}, \textbf{0.1: 16.27}, \textbf{0.2: 16.11}, \textbf{0.4: 15.81} & undefined \\
+timing jitter & 16.42 & \textbf{2: 15.88}, \textbf{5: 15.91}, \textbf{10: 16.31}, \textbf{20: 16.21} & undefined \\
+clock drift & 16.42 & \textbf{0.5: 16.48}, \textbf{1: 15.77}, \textbf{2: 15.92}, \textbf{5: 16.30} & undefined \\
+static clutter & 16.42 & \textbf{0: 16.37}, \textbf{10: 16.59}, \textbf{20: 16.69}, \textbf{30: 16.66}, \textbf{40: 16.67} & undefined \\
+moving clutter & 16.42 & \textbf{0.1: 16.17}, \textbf{0.3: 17.61}, \textbf{1: 18.82}, \textbf{3: 19.68} & undefined \\
+slow-time echo & 16.42 & \textbf{0.1: 16.01}, \textbf{0.3: 16.18}, \textbf{0.5: 17.05}, \textbf{0.8: 18.40} & undefined \\
+range offset & 16.42 & \textbf{1: 17.61}, \textbf{2: 16.29}, \textbf{4: 16.17}, \textbf{8: 16.77} & undefined \\
+body motion (CM) & 16.42 & \textbf{0.2: 16.31}, \textbf{0.5: 16.29}, \textbf{1: 16.70}, \textbf{2: 17.65}, \textbf{5: 18.74} & undefined \\
+vibration (HR) & 16.42 & \textbf{0.01: 16.40}, \textbf{0.03: 18.21}, \textbf{0.1: 29.98}, \textbf{0.3: 33.03} & undefined \\
+vibration (RR) & 16.42 & \textbf{0.1: 15.89}, \textbf{0.3: 15.88}, \textbf{1: 16.66}, \textbf{3: 17.31} & undefined \\
+window crop & 16.42 & \textbf{30: 16.63}, \textbf{20: 16.97}, \textbf{10: 16.95} & undefined \\
+\bottomrule
+\end{tabular}
+\end{table*}

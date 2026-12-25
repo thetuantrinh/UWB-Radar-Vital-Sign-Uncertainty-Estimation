@@ -1,0 +1,29 @@
+\begin{table*}[!htb]
+\caption{Physical mechanism represented by each degradation model of Table~\ref{M-tab:noise} of the main paper, its applicability to
+the three radars (\checkmark: applies; (\checkmark): applies only as an equivalent post-processing effect; --: no
+counterpart), and comments on realistic ranges. All models act on the slow-time signal after range processing.}\label{tab:mapping}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.6cm}p{5.6cm}ccc p{5.2cm}@{}}
+\toprule
+Model & Mechanism represented & FMCW & Novelda & UMAIN & Comment on the range \\ \midrule
+thermal AWGN & receiver noise after coherent integration & \checkmark & \checkmark & \checkmark & white across bins; on UWB, real noise is correlated across bins by the down-conversion FIR, tested separately (fast-time injection, Table~\ref{tab:netextra}) \\
+quantization & re-quantization of the integrated range bin & (\checkmark) & (\checkmark) & (\checkmark) & not ADC quantization, which is followed by integration gain \\
+impulsive EMI & sporadic interference spikes in the frame & \checkmark & \checkmark & \checkmark & \\
+interference tone & a coherent interferer whose frequency offset from the frame rate aliases into slow time ($|f_i|\le3$\,Hz) & \checkmark & \checkmark & \checkmark & tones inside 0.15--0.6\,Hz are themselves breathing-like \\
+phase drift & common slow-time phase drift: residual slow transmit--receive timing or phase drift; LO phase noise itself is cancelled by range correlation & \checkmark & \checkmark & \checkmark & 1\,rad = 2, 22, 35\,ps of round-trip delay at 79, 7.25, 4.6\,GHz; on UWB a real timing drift would also shift the pulse envelope, not modelled \\
+IQ imbalance + DC & analog quadrature mixer & \checkmark & -- & -- & UWB radars are down-converted digitally; DC offset removed by construction \\
+gain drift & slow multiplicative gain change (temperature, supply, gain control) & \checkmark & \checkmark & \checkmark & relative SD 5--50\,\% within 0.01--0.3\,Hz is pessimistic for a fixed-gain front end \\
+frame loss & dropped frames on the data link, filled by zero-order hold & \checkmark & \checkmark & \checkmark & \\
+timing jitter & frame-timestamp jitter & \checkmark & \checkmark & \checkmark & \\
+clock drift & error of the assumed frame rate (timestamp or configuration error) & \checkmark & \checkmark & \checkmark & 0.5--5\,\% far exceeds crystal tolerances (ppm); represents a wrong nominal frame rate \\
+static clutter & strong stationary reflectors in the chest bin & \checkmark & \checkmark & \checkmark & removed by construction by the demodulators \\
+moving clutter & a second, slowly moving reflector (e.g., another person) in every bin & \checkmark & \checkmark & \checkmark & \\
+slow-time echo & reverberation-like delayed copy in slow time & (\checkmark) & (\checkmark) & (\checkmark) & not electromagnetic multipath (ns delays), which appears as a chest copy at a longer range bin \\
+range offset & wrong chest bin (person moved, bin selection error) & \checkmark & \checkmark & \checkmark & re-selecting $k_0$ by (\ref{eq:chest}) would undo it in deployment \\
+body motion (CM) & displacement of the radar platform & \checkmark & \checkmark & \checkmark & identical to mount motion; pessimistic for body motion \\
+body motion (body) & displacement of the body only, with range migration on UWB & \checkmark & \checkmark & \checkmark & lacks the cardiac-band component of real activity \\
+mount vibration (HR, RR) & sinusoidal vibration of the radar platform & \checkmark & \checkmark & \checkmark & pure sinusoid; real vibration is broadband and non-stationary \\
+window crop & shorter observation & \checkmark & \checkmark & \checkmark & \\ \bottomrule
+\end{tabular}
+\end{table*}

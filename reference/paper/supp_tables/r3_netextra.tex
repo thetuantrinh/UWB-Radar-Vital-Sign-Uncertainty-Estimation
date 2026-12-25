@@ -1,0 +1,24 @@
+\begin{table*}[!htb]
+\caption{Deep ensemble, RR on the best-case windows: $\Delta$MAE (br/min) / detection AUROC of $\stot$ at each level. Common-mode (CM) vs.\ body-only motion at 0.2, 0.5, 1, 2, 5\,mm (networks of the main paper; clean MAE Novelda 1.05, UMAIN 1.33, FMCW 1.97\,br/min). $^\dagger$Earlier training run of the same configuration whose weights were not kept (clean MAE 1.11, 1.28, 2.02\,br/min): receiver noise white across bins vs.\ injected in fast time before the UWB filter at SNR 20, 10, 5, 0, $-5$, $-10$\,dB (identical for FMCW, whose bins come from an FFT); only the comparison between these two rows is used.}\label{tab:netextra}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+{\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Radar & Model & \multicolumn{6}{c}{level (mild $\rightarrow$ severe)} \\ \midrule
+Novelda & CM & +0.1 / 0.51 & +0.3 / 0.53 & +0.9 / 0.55 & +1.5 / 0.57 & +2.3 / 0.63 &  \\
+ & body & +0.1 / 0.51 & +0.0 / 0.51 & +0.1 / 0.53 & +0.4 / 0.58 & +1.3 / 0.74 &  \\
+ & white$^\dagger$ & $-$0.0 / 0.50 & $-$0.0 / 0.51 & +0.2 / 0.52 & +0.6 / 0.55 & +1.4 / 0.65 & +3.1 / 0.79 \\
+ & fast-time$^\dagger$ & $-$0.0 / 0.50 & +0.1 / 0.52 & +0.4 / 0.54 & +1.0 / 0.61 & +2.1 / 0.74 & +3.8 / 0.78 \\
+\midrule
+UMAIN & CM & +0.1 / 0.53 & +0.8 / 0.60 & +2.0 / 0.57 & +2.6 / 0.50 & +2.7 / 0.50 &  \\
+ & body & +0.1 / 0.52 & +0.0 / 0.51 & +0.1 / 0.53 & +0.2 / 0.53 & +0.7 / 0.61 &  \\
+ & white$^\dagger$ & $-$0.0 / 0.50 & $-$0.0 / 0.50 & +0.1 / 0.50 & +0.3 / 0.53 & +0.8 / 0.63 & +1.7 / 0.80 \\
+ & fast-time$^\dagger$ & $-$0.0 / 0.50 & +0.1 / 0.50 & +0.3 / 0.51 & +0.6 / 0.56 & +1.1 / 0.66 & +1.8 / 0.73 \\
+\midrule
+FMCW & CM & +0.3 / 0.48 & +0.8 / 0.41 & +1.2 / 0.29 & +1.4 / 0.25 & +1.4 / 0.28 &  \\
+ & body & +0.0 / 0.50 & +0.0 / 0.50 & +0.2 / 0.47 & +0.4 / 0.40 & +0.9 / 0.36 &  \\
+ & white$^\dagger$ & +0.5 / 0.60 & +1.2 / 0.61 & +1.4 / 0.62 & +1.5 / 0.60 & +1.4 / 0.61 & +1.4 / 0.60 \\
+ & fast-time$^\dagger$ & +0.5 / 0.60 & +1.2 / 0.61 & +1.4 / 0.62 & +1.5 / 0.60 & +1.4 / 0.61 & +1.4 / 0.60 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

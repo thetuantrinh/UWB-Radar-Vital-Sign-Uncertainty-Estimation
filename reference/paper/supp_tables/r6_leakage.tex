@@ -1,0 +1,32 @@
+\begin{table*}[!htb]
+\caption{Leakage model against real windows (824 best-case windows per UWB radar, three new random draws per level): measured in-band leakage relative to breathing; its ratio to the projection model (disturbance terms of (\ref{M-eq:leak}) projected on the breathing arc; median [interquartile range]) and to the short form (\ref{M-eq:eta}) (median; exact in-band RMS of a sinusoid for vibration, no such form for body motion, which contains random jerks). Ratio 1: agreement; $>$1: the model underestimates. MAE: classical RR error (br/min, mean of the three draws), bold where it exceeds the constant (2.74). All levels are simulated stress levels.}\label{tab:leakage}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+{\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{Novelda} & \multicolumn{4}{c}{UMAIN} \\ \cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Disturbance & level & leakage & projection & short form & MAE & leakage & projection & short form & MAE \\ \midrule
+gain drift (rel.\ SD) & 0.05 & 0.08 & 1.02 [0.99, 1.09] & 3.1 & 0.86 & 0.21 & 1.20 [1.02, 1.77] & 4.0 & 1.43 \\
+ & 0.1 & 0.17 & 1.03 [0.99, 1.17] & 3.3 & 0.96 & 0.80 & 1.60 [1.07, 5.32] & 6.1 & 2.42 \\
+ & 0.2 & 0.43 & 1.09 [1.00, 1.57] & 4.2 & 1.76 & 2.54 & 2.42 [1.16, 9.58] & 8.3 & \textbf{3.18} \\
+ & 0.5 & 1.53 & 1.38 [1.02, 3.42] & 5.4 & 2.63 & 4.89 & 2.85 [1.26, 7.16] & 8.6 & \textbf{3.59} \\
+\midrule
+phase drift (rad/$\sqrt{\mathrm s}$) & 0.01 & 0.02 & 0.91 [0.75, 1.03] & 2.3 & 0.84 & 0.07 & 1.03 [0.91, 1.31] & 3.0 & 1.18 \\
+ & 0.03 & 0.06 & 0.93 [0.76, 1.06] & 2.3 & 0.87 & 0.23 & 1.06 [0.91, 1.46] & 3.2 & 1.34 \\
+ & 0.1 & 0.23 & 0.97 [0.77, 1.22] & 2.6 & 0.97 & 0.89 & 1.18 [0.94, 1.88] & 3.3 & 2.01 \\
+ & 0.3 & 1.05 & 1.36 [0.99, 2.35] & 4.1 & 1.64 & 2.91 & 1.57 [1.06, 2.99] & 4.2 & \textbf{3.64} \\
+ & 1 & 5.31 & 3.50 [1.99, 7.86] & 7.9 & \textbf{4.03} & 6.69 & 1.60 [0.80, 3.76] & 3.3 & \textbf{4.43} \\
+\midrule
+vibration, breathing band (mm) & 0.1 & 0.05 & 1.02 [1.00, 1.07] & 1.6 & 0.91 & 0.17 & 1.06 [1.01, 1.20] & 2.4 & 1.63 \\
+ & 0.3 & 0.16 & 1.03 [1.00, 1.11] & 1.7 & 1.17 & 0.51 & 1.09 [1.00, 1.32] & 2.5 & \textbf{3.07} \\
+ & 1 & 0.60 & 1.10 [1.02, 1.32] & 1.9 & \textbf{3.75} & 2.02 & 1.17 [0.99, 1.85] & 2.7 & \textbf{5.09} \\
+ & 3 & 2.82 & 1.67 [1.24, 3.39] & 2.8 & \textbf{5.48} & 5.20 & 1.34 [0.87, 2.95] & 2.7 & \textbf{6.04} \\
+\midrule
+body motion, common mode (mm) & 0.2 & 0.07 & 0.98 [0.90, 1.08] & -- & 0.86 & 0.20 & 1.06 [0.97, 1.29] & -- & 1.33 \\
+ & 0.5 & 0.20 & 1.01 [0.90, 1.16] & -- & 0.90 & 0.56 & 1.13 [0.98, 1.51] & -- & 1.70 \\
+ & 1 & 0.44 & 1.07 [0.92, 1.40] & -- & 1.39 & 1.21 & 1.21 [0.97, 1.95] & -- & 2.62 \\
+ & 2 & 1.12 & 1.29 [1.01, 2.04] & -- & 2.05 & 2.35 & 1.37 [0.99, 2.48] & -- & \textbf{3.22} \\
+ & 5 & 3.99 & 2.51 [1.52, 5.21] & -- & \textbf{3.28} & 4.83 & 1.44 [0.84, 2.95] & -- & \textbf{3.56} \\
+\bottomrule
+\end{tabular}}
+\end{table*}

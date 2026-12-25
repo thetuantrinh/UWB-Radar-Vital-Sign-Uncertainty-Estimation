@@ -1,0 +1,28 @@
+\begin{table}[!htb]
+\caption{Detection AUROC of $\stot$ at the most severe level (best case) for MC dropout (MC), the deep ensemble (ens.) and deep evidential regression (DER).}\label{tab:aurocmethods}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+{\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Novelda} & \multicolumn{3}{c}{UMAIN} & \multicolumn{3}{c}{FMCW} \\
+Degradation & MC & ens. & DER & MC & ens. & DER & MC & ens. & DER \\ \midrule
+thermal & 0.48 & 0.75 & 0.64 & 0.73 & 0.77 & 0.64 & 0.61 & 0.61 & 0.59 \\
+quantization & 0.51 & 0.50 & 0.50 & 0.53 & 0.53 & 0.49 & 0.52 & 0.50 & 0.49 \\
+impulsive & 0.71 & 0.84 & 0.75 & 0.82 & 0.83 & 0.74 & 0.67 & 0.65 & 0.59 \\
+interference & 0.52 & 0.72 & 0.60 & 0.62 & 0.74 & 0.55 & 0.62 & 0.61 & 0.54 \\
+phase drift & 0.78 & 0.82 & 0.76 & 0.82 & 0.81 & 0.79 & 0.50 & 0.51 & 0.57 \\
+IQ imbalance & 0.51 & 0.53 & 0.52 & 0.52 & 0.50 & 0.51 & 0.53 & 0.51 & 0.53 \\
+gain drift & 0.52 & 0.53 & 0.49 & 0.52 & 0.44 & 0.51 & 0.55 & 0.53 & 0.53 \\
+frame loss & 0.53 & 0.53 & 0.52 & 0.54 & 0.53 & 0.55 & 0.55 & 0.55 & 0.53 \\
+timing jitter & 0.50 & 0.50 & 0.50 & 0.51 & 0.51 & 0.52 & 0.51 & 0.50 & 0.50 \\
+clock drift & 0.50 & 0.50 & 0.50 & 0.54 & 0.51 & 0.52 & 0.49 & 0.48 & 0.49 \\
+static clutter & 0.50 & 0.50 & 0.50 & 0.50 & 0.50 & 0.50 & 0.54 & 0.55 & 0.53 \\
+moving clutter & 0.72 & 0.81 & 0.74 & 0.70 & 0.75 & 0.66 & 0.50 & 0.64 & 0.80 \\
+slow-time echo & 0.54 & 0.54 & 0.54 & 0.53 & 0.51 & 0.51 & 0.49 & 0.49 & 0.51 \\
+range offset & 0.41 & 0.67 & 0.62 & 0.64 & 0.65 & 0.53 & 0.67 & 0.64 & 0.56 \\
+body motion (CM) & 0.63 & 0.63 & 0.60 & 0.55 & 0.50 & 0.56 & 0.14 & 0.28 & 0.52 \\
+vibration (HR) & 0.53 & 0.54 & 0.54 & 0.54 & 0.55 & 0.48 & 0.59 & 0.57 & 0.55 \\
+vibration (RR) & 0.49 & 0.46 & 0.48 & 0.48 & 0.50 & 0.46 & 0.21 & 0.45 & 0.41 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,29 @@
+\begin{table*}[!htb]
+\caption{RR under each degradation at its most severe level (best-case windows): error increase $\Delta$MAE (br/min) of the deep ensemble (ens.) and the classical FFT estimator (cls.), and detection AUROC of the ensemble's $\sale$ and $\sepi$ and of the classical SQI ($1/\mathrm{SNR}$). 0.5 = chance, $<$0.5 = inverted; bold: best detector if $\ge$0.70. $\stot$ and CIs: Table~\ref{tab:aurocfull}; paired differences: Table~\ref{tab:aurocdiff}. CM: common-mode.}\label{tab:auroc}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+{\begin{tabular}{@{}l|ccccc|ccccc|ccccc@{}}
+\toprule
+ & \multicolumn{5}{c|}{Novelda} & \multicolumn{5}{c|}{UMAIN} & \multicolumn{5}{c}{FMCW} \\
+ & \multicolumn{2}{c}{$\Delta$MAE} & \multicolumn{3}{c|}{AUROC} & \multicolumn{2}{c}{$\Delta$MAE} & \multicolumn{3}{c|}{AUROC} & \multicolumn{2}{c}{$\Delta$MAE} & \multicolumn{3}{c}{AUROC}\\
+Degradation & ens. & cls. & $\sale$ & $\sepi$ & SQI & ens. & cls. & $\sale$ & $\sepi$ & SQI & ens. & cls. & $\sale$ & $\sepi$ & SQI \\ \midrule
+thermal & +2.8 & +0.3 & 0.65 & \textbf{0.81} & 0.61 & +1.3 & +0.7 & 0.75 & \textbf{0.77} & 0.59 & +1.4 & +2.0 & 0.65 & 0.57 & 0.48 \\
+quantization & +0.0 & +0.2 & 0.50 & 0.51 & 0.48 & $-$0.0 & +0.1 & 0.52 & 0.53 & 0.46 & +0.1 & +0.1 & 0.51 & 0.48 & 0.51 \\
+impulsive & +3.0 & +0.5 & 0.81 & \textbf{0.83} & 0.63 & +1.4 & +0.9 & \textbf{0.84} & 0.79 & 0.61 & +0.8 & +1.2 & 0.67 & 0.61 & \textbf{0.72} \\
+interference & +2.1 & +1.6 & 0.59 & \textbf{0.79} & 0.39 & +1.7 & +1.5 & 0.67 & \textbf{0.76} & 0.38 & +1.2 & +2.7 & 0.60 & 0.59 & 0.69 \\
+phase drift & +2.1 & +3.2 & 0.81 & 0.82 & \textbf{0.86} & +2.1 & +3.5 & \textbf{0.84} & 0.77 & 0.81 & +0.5 & +0.7 & 0.50 & 0.51 & 0.51 \\
+IQ imbalance & +0.1 & +0.1 & 0.52 & 0.55 & 0.50 & +0.0 & +0.2 & 0.50 & 0.50 & 0.50 & +0.3 & +0.3 & 0.51 & 0.50 & 0.51 \\
+gain drift & +2.0 & +1.9 & 0.48 & 0.60 & 0.56 & +2.8 & +2.4 & 0.46 & 0.42 & 0.39 & +0.4 & +0.8 & 0.54 & 0.51 & 0.49 \\
+frame loss & +0.0 & +0.0 & 0.53 & 0.52 & 0.52 & +0.0 & +0.2 & 0.54 & 0.52 & 0.53 & +0.4 & +0.8 & 0.55 & 0.54 & 0.55 \\
+timing jitter & +0.0 & +0.0 & 0.50 & 0.50 & 0.50 & +0.0 & +0.0 & 0.51 & 0.50 & 0.50 & +0.1 & +0.0 & 0.50 & 0.50 & 0.51 \\
+clock drift & +0.2 & +0.5 & 0.50 & 0.51 & 0.50 & +0.2 & +0.4 & 0.52 & 0.50 & 0.50 & +0.1 & +0.3 & 0.49 & 0.48 & 0.50 \\
+static clutter & $-$0.0 & $-$0.0 & 0.50 & 0.50 & 0.50 & +0.0 & $-$0.0 & 0.50 & 0.50 & 0.50 & +0.3 & +0.4 & 0.55 & 0.53 & 0.54 \\
+moving clutter & +1.5 & +0.4 & 0.78 & \textbf{0.81} & 0.58 & +0.5 & +0.5 & 0.73 & \textbf{0.74} & 0.54 & +1.4 & +2.1 & 0.55 & 0.66 & \textbf{0.93} \\
+slow-time echo & +0.1 & +0.1 & 0.53 & 0.54 & 0.51 & +0.1 & +0.1 & 0.51 & 0.50 & 0.50 & +0.4 & +0.4 & 0.49 & 0.48 & 0.46 \\
+range offset & +2.2 & +0.6 & 0.54 & \textbf{0.75} & 0.50 & +0.7 & +0.9 & 0.64 & 0.66 & 0.51 & +1.1 & +1.3 & 0.64 & 0.61 & 0.50 \\
+body motion (CM) & +2.3 & +2.5 & 0.60 & 0.68 & \textbf{0.76} & +2.7 & +2.4 & 0.52 & 0.47 & 0.57 & +1.4 & +0.9 & 0.18 & 0.39 & 0.32 \\
+vibration (HR) & +0.2 & +0.0 & 0.53 & 0.55 & 0.50 & +0.5 & +0.0 & 0.52 & 0.57 & 0.50 & +0.3 & +0.5 & 0.59 & 0.55 & 0.50 \\
+vibration (RR) & +3.3 & +4.9 & 0.45 & 0.50 & 0.13 & +2.7 & +5.2 & 0.49 & 0.49 & 0.03 & +2.5 & +3.5 & 0.28 & 0.55 & 0.00 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

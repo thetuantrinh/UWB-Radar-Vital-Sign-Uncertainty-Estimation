@@ -1,7 +1,7 @@
 """CPU sanity check (no learned model required): torch demod vs reference disp, every noise type (17) and level (77)
 runs and stays finite, classical estimators and spectral signal quality run on clean and noisy IQ windows.
 Uses data/check/<radar>_w40_s2.npz if present, or built-in synthetic IQ windows out-of-the-box.
-    python scripts/check_pipeline.py
+    python scripts/check_pipeline.py [radar ...]
 """
 import os
 import sys
@@ -16,7 +16,7 @@ from radarnoise.demod import demodulate                  # noqa: E402
 from radarnoise.estimators import estimate, signal_quality  # noqa: E402
 from radarnoise.noise import NOISES, apply               # noqa: E402
 
-for radar in ["fmcw", "novelda", "umain"]:
+for radar in sys.argv[1:] or ["fmcw", "novelda", "umain"]:
     chk_path = f"data/check/{radar}_w40_s2.npz"
     if os.path.exists(chk_path):
         Z = np.load(chk_path, allow_pickle=True)

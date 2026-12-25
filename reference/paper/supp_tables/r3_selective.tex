@@ -1,0 +1,18 @@
+\begin{table}[!htb]
+\caption{Selective RR prediction under degradation: best-case windows, clean and every level of every degradation pooled (78 versions of 824 windows). MAE of all windows and of the 80\,\% and 50\,\% with the lowest uncertainty; AUROC of the uncertainty for $|e|>2$\,br/min (error-based detection).}\label{tab:selective}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+{\begin{tabular}{@{}llcccc@{}}
+\toprule
+Radar & Estimator, score & MAE & MAE@80 & MAE@50 & AUROC$_{>2}$ \\ \midrule
+Novelda & ensemble, $\stot$ & 1.53 & 1.16 & 0.84 & 0.80 \\
+ & classical, SQI & 1.19 & 0.81 & 0.61 & 0.75 \\
+\midrule
+UMAIN & ensemble, $\stot$ & 1.80 & 1.51 & 1.21 & 0.74 \\
+ & classical, SQI & 1.68 & 1.29 & 1.11 & 0.69 \\
+\midrule
+FMCW & ensemble, $\stot$ & 2.50 & 2.46 & 2.33 & 0.57 \\
+ & classical, SQI & 3.44 & 3.24 & 2.94 & 0.62 \\
+\bottomrule
+\end{tabular}}
+\end{table}

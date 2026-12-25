@@ -1,0 +1,30 @@
+\begin{table*}[!htb]
+\caption{Complete classical survey, FMCW, RR: MAE (br/min) at every level (mild $\rightarrow$ severe),
+best-case test windows, estimator fixed on the participants not tested in the fold (rr\_fft\_snr);
+bold = no better than the constant (2.74); $\ell^*$ undefined: the clean MAE already exceeds the constant.}\label{tab:surveyfmcwrr}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcl l@{}}
+\toprule
+Degradation & Clean & Level: MAE & $\ell^*$ \\ \midrule
+thermal & 2.84 & \textbf{20: 3.24}, \textbf{10: 3.52}, \textbf{5: 4.07}, \textbf{0: 4.78}, \textbf{$-$5: 4.86}, \textbf{$-$10: 4.82} & undefined \\
+quantization & 2.84 & \textbf{12: 2.86}, \textbf{10: 2.90}, \textbf{8: 3.00}, \textbf{6: 2.92}, \textbf{4: 2.98} & undefined \\
+impulsive & 2.84 & \textbf{0.001: 2.94}, \textbf{0.003: 2.97}, \textbf{0.01: 2.95}, \textbf{0.03: 3.18}, \textbf{0.1: 4.05} & undefined \\
+interference & 2.84 & \textbf{20: 3.23}, \textbf{10: 3.60}, \textbf{0: 4.17}, \textbf{$-$10: 5.51} & undefined \\
+phase drift & 2.84 & \textbf{0.01: 2.87}, \textbf{0.03: 2.78}, \textbf{0.1: 2.93}, \textbf{0.3: 3.17}, \textbf{1.0: 3.50} & undefined \\
+IQ imbalance & 2.84 & \textbf{0.05: 2.83}, \textbf{0.1: 2.89}, \textbf{0.2: 2.96}, \textbf{0.3: 3.07}, \textbf{0.5: 3.14} & undefined \\
+gain drift & 2.84 & \textbf{0.05: 2.99}, \textbf{0.1: 2.92}, \textbf{0.2: 3.01}, \textbf{0.5: 3.61} & undefined \\
+frame loss & 2.84 & \textbf{0.01: 2.94}, \textbf{0.05: 2.88}, \textbf{0.1: 3.10}, \textbf{0.2: 3.24}, \textbf{0.4: 3.61} & undefined \\
+timing jitter & 2.84 & \textbf{2: 2.92}, \textbf{5: 2.91}, \textbf{10: 2.99}, \textbf{20: 2.86} & undefined \\
+clock drift & 2.84 & \textbf{0.5: 2.88}, \textbf{1: 3.00}, \textbf{2: 3.07}, \textbf{5: 3.15} & undefined \\
+static clutter & 2.84 & \textbf{0: 2.91}, \textbf{10: 3.14}, \textbf{20: 3.54}, \textbf{30: 3.69}, \textbf{40: 3.24} & undefined \\
+moving clutter & 2.84 & \textbf{0.1: 3.05}, \textbf{0.3: 3.24}, \textbf{1: 4.04}, \textbf{3: 4.93} & undefined \\
+slow-time echo & 2.84 & \textbf{0.1: 2.97}, \textbf{0.3: 3.11}, \textbf{0.5: 3.09}, \textbf{0.8: 3.24} & undefined \\
+range offset & 2.84 & \textbf{1: 2.85}, \textbf{2: 3.17}, \textbf{4: 4.07}, \textbf{8: 4.17} & undefined \\
+body motion (CM) & 2.84 & \textbf{0.2: 3.25}, \textbf{0.5: 3.52}, \textbf{1: 3.58}, \textbf{2: 3.75}, \textbf{5: 3.70} & undefined \\
+vibration (HR) & 2.84 & \textbf{0.01: 2.82}, \textbf{0.03: 2.98}, \textbf{0.1: 2.91}, \textbf{0.3: 3.35} & undefined \\
+vibration (RR) & 2.84 & \textbf{0.1: 3.79}, \textbf{0.3: 5.74}, \textbf{1: 6.35}, \textbf{3: 6.35} & undefined \\
+window crop & 2.84 & \textbf{30: 3.33}, \textbf{20: 4.17}, \textbf{10: 5.26} & undefined \\
+\bottomrule
+\end{tabular}
+\end{table*}

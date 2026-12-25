@@ -1,42 +1,35 @@
-# RadarNoiseBench Dataset Directory
+# Data
 
-🔗 **Base Multimodal Recordings (TIM 2026):** [https://github.com/NguyenVanKhai2412/Camera-UWB_Radars-Fusion-VitalEstimation.git](https://github.com/NguyenVanKhai2412/Camera-UWB_Radars-Fusion-VitalEstimation.git)
-
-> 🚧 **Preprocessed Slow-Time IQ Windows Status: Coming Soon!**
-> The full anonymized slow-time IQ window files (`{radar}_w40_s2.npz` and `{radar}_w40_s2_best.npz`) and pre-computed cardiac spectral features (`hr_best_w40_s2.npz`) will be released upon publication of the manuscript.
->
-> In the meantime, [`radarnoise.data.synthetic_windows()`](../radarnoise/data.py) and [`examples/quickstart.py`](../examples/quickstart.py) provide built-in synthetic complex slow-time IQ windows so you can test the 17 physical degradation models, demodulation routines, and classical estimators out of the box.
-
----
-
-## Expected File Layout
-
-When released, place the `.npz` files in this `data/` directory:
-
-```text
-data/
-├── splits.json              # Subject-disjoint 5-fold definitions (anonymized S01–S17, included)
-├── fmcw_w40_s2.npz          # 79 GHz FMCW full dataset (10,089 windows, 1.33 GB) — Coming soon!
-├── novelda_w40_s2.npz       # 7.25 GHz Novelda IR-UWB full dataset (10,089 windows, 1.33 GB) — Coming soon!
-├── umain_w40_s2.npz         # 4.60 GHz UMAIN IR-UWB full dataset (10,089 windows, 1.33 GB) — Coming soon!
-├── *_w40_s2_best.npz        # Best-case subset (0.5 m, facing, still; 824 windows, ~110 MB each) — Coming soon!
-└── hr_best_w40_s2.npz       # Part 2 multi-radar cardiac spectra (p6/p4h, 99 MB) — Coming soon!
-```
-
-## Window Schema (`<radar>_w40_s2.npz`)
-
-Each radar file contains **10,089 windows of 40 s** (stride 2 s, 20 frames/s → `L = 800` slow-time frames) cut from **1,013 synchronized recordings** across **17 subjects** (`S01`–`S17`) in **12 conditions** (`0.5 / 1.5 m` × `0° / ±45°` × `still / phone use`):
-
-| Array | Shape & Dtype | Description |
+| File | Content | Where |
 |---|---|---|
-| `iq` | `(N, 16, 800)` `complex64` | Complex slow-time matrix of 16 range bins centered around the chest at 20 Hz. **Physical degradations are injected here before demodulation.** |
-| `disp` | `(N, 16, 800)` `float16` | Demodulated chest displacement in mm (FMCW: Kåsa circle-fit gated arctangent; IR-UWB: principal I/Q axis projection). |
-| `rel_range` | `(N, 16)` `float32` | Range of each bin relative to the detected chest bin (m). |
-| `chest_k` | `(N,)` `int64` | Index `k0 ∈ {0..15}` of the detected chest bin. |
-| `hr` | `(N,)` `float32` | Reference heart rate (bpm): `60 / median(IBI)` from synchronized finger PPG (`255 Hz`). |
-| `rr` | `(N,)` `float32` | Reference respiration rate (breaths/min): mean of depth-camera and PPG-derived rates when they agree within `3 br/min` (`NaN` otherwise; 53% concordant). |
-| `beat_t` | `(N, 96)` `float32` | Reference PPG heartbeat times in the window (s from window start, `NaN`-padded). |
-| `subject` | `(N,)` `str` | Anonymized subject identifier (`S01`–`S17`). |
-| `distance`, `angle`, `activity`, `condition`, `repeat` | `(N,)` | Recording condition metadata. |
-| `best_case` | `(N,)` `bool` | `True` for `0.5 m`, `facing (0°)`, `still` (824 windows across 84 recordings). |
-| `fold` | `(N,)` `int64` | Subject-disjoint test fold index `0..4`. |
+| `windows.npz` | labels and conditions of the 10,089 windows (no signals) | participant record, not yet published |
+| `splits.json` | training, validation and test participants of the five folds | in the repository |
+| `hr_best_w40_s2.npz` | heart-rate spectra (`<radar>\|p4h`, `<radar>\|p6`, float16, 769 frequencies `fb` in Hz) and the estimates of every chain | `heart_rate_spectra.zip`, not yet published |
+| `<radar>_w40_s2.npz`, `<radar>_w40_s2_best.npz` | IQ windows of all conditions and of the best case (0.5 m, facing, still) | not part of the release |
+
+**Participant records.** Files with one value per window or participant are not in the repository: `data/windows.npz`, `results/*.npz`,
+`results/hr_networks/*/preds.npz`, `results/networks/summary/classical_draws.npz`, and `dataset.json` and `hr_person.json` in
+`results/rebuilt/figures/`. Steps that need them are skipped by `scripts/reproduce_all.sh`. Requests: see the contact in the main README.
+
+Participants appear only as codes `S01`-`S17`. The recordings come from the TIM 2026 dataset
+([`Camera-UWB_Radars-Fusion-VitalEstimation`](https://github.com/NguyenVanKhai2412/Camera-UWB_Radars-Fusion-VitalEstimation)).
+Without the IQ windows, all tables and most figures can be rebuilt from the stored predictions and errors; the noise simulations and the
+training cannot be repeated. [`radarnoise.data.synthetic_windows()`](../radarnoise/data.py) makes synthetic IQ windows for tests of the
+degradation models and of the demodulation.
+
+## Arrays of `windows.npz`
+
+10,089 windows of 40 s (stride 2 s, 800 frames at 20 Hz) from 1,013 recordings. The row number is the window index used in all other files.
+
+| Array | Description |
+|---|---|
+| `hr` | reference heart rate (bpm), finger PPG: 60 / median beat interval |
+| `rr` | reference respiration rate (br/min): mean of `rr_depth` and `rr_ppg` where they differ by less than 3 br/min, otherwise `NaN` (53 % of the windows have a value) |
+| `rr_depth`, `rr_ppg` | respiration rate from the depth camera and from the modulation of the PPG |
+| `subject`, `rec`, `t0` | participant code, recording number, start of the window in the recording (s) |
+| `distance`, `angle`, `activity`, `condition`, `repeat` | recording condition: 0.5 or 1.5 m, 0 or +-45 degrees, still or phone use |
+| `best_case` | 0.5 m, facing, still (824 windows, 536 with `rr`) |
+| `fold` | fold in which the participant is tested (0-4) |
+
+The IQ files have the same rows and additionally `iq` (complex64, windows x 16 range bins x 800 frames), `disp` (displacement in mm),
+`chest_k` (index of the chest bin), `rel_range` (m) and `beat_t` (PPG beat times, s).

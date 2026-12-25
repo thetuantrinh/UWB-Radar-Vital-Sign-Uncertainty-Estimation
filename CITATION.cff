@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "RadarNoiseBench: code, networks and predictions for dual uncertainty quantification in multi-radar vital-sign estimation"
+type: software
+license: MIT
+repository-code: "https://github.com/thetuantrinh/UWB-Radar-Vital-Sign-Uncertainty-Estimation"
+authors:
+  - {family-names: Trinh, given-names: The Tuan, orcid: "https://orcid.org/0009-0009-7459-3797"}
+  - {family-names: Hoang, given-names: Thi Thao, orcid: "https://orcid.org/0009-0006-8744-9274"}
+  - {family-names: Nguyen, given-names: Van Khai, orcid: "https://orcid.org/0009-0007-2802-541X"}
+  - {family-names: Le, given-names: Minhhuy, orcid: "https://orcid.org/0000-0001-6152-6215"}
+preferred-citation:
+  type: article
+  title: "Dual Uncertainty Quantification for Multi-Radar Respiration and Heart-Rate Estimation Under Controlled IQ-Level Degradations"
+  journal: "IEEE Journal of Electromagnetics, RF and Microwaves in Medicine and Biology"
+  status: submitted
+  authors:
+    - {family-names: Trinh, given-names: The Tuan}
+    - {family-names: Hoang, given-names: Thi Thao}
+    - {family-names: Nguyen, given-names: Van Khai}
+    - {family-names: Le, given-names: Minhhuy}

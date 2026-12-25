@@ -1,0 +1,203 @@
+% Tables printed in the main paper and directly in the Supplementary Material; used by check_paper.py
+\begin{table}[t]
+\caption{Radar configurations~\cite{vankhai2026dynamic}. $^\dagger$From the shift of the chest bin between 0.5 and
+1.5\,m. $^\ddagger$FMCW: swept
+bandwidth inside the ADC window (18\,\% of the ramp; Section~\ref{S-sup:acq}). $^\S$Settings of the original
+acquisition~\cite{vankhai2026dynamic}, not set to a common EIRP; FMCW: 0-dB back-off on all three transmitters, which
+transmit simultaneously (maximum output, 12\,dBm per transmitter typ.); UWB: vendor default, within the regulatory UWB emission limits. $^\|$Band sampled by the ADC: 77.2--77.9\,GHz (centre 77.6\,GHz). $^\P$Median dynamic chest
+power over the slow-time noise floor, all windows at 0.5\,m (Table~\ref{S-tab:native}).}\label{tab:radar}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & FMCW & Novelda & UMAIN \\ \midrule
+Type & FMCW (TI AWR1243) & IR-UWB & IR-UWB \\
+Centre frequency & 79.0\,GHz (77--81)$^\|$ & 7.25\,GHz & 4.60\,GHz \\
+Wavelength $\lambda$ & 3.8\,mm & 41.4\,mm & 65.2\,mm \\
+Bandwidth (effective)$^\ddagger$ & 0.71\,GHz & 1.50\,GHz & 550\,MHz \\
+Resolution $c/2B$ & 21\,cm & 10.0\,cm & 27.3\,cm \\
+Frame rate (native) & 20\,Hz & 20\,Hz & 44.9\,Hz \\
+Bin spacing (meas.)$^\dagger$ & 18\,cm & 0.64\,cm & 1.44\,cm \\
+16-bin span & 2.9\,m & 0.10\,m & 0.23\,m \\
+Antennas & 3 Tx $\times$ 4 Rx & 1 Tx $\times$ 1 Rx & 1 Tx $\times$ 1 Rx \\
+Demodulation & circle-fit arctan & linear proj. & linear proj. \\
+Tx power$^\S$ & 0-dB back-off & default & default \\
+Native chest SNR$^\P$ & 17.4\,dB & 26.1\,dB & 11.5\,dB \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\caption{Degradation models and levels $\ell$. $w_k,c_k\sim\mathcal{CN}(0,1)$; $g$: unit band-limited
+process; $\iota[m]$: Bernoulli spike indicator; motion $d(t)$ enters through (\ref{eq:motion}) or (\ref{eq:bodyonly}). Range offset: 0.6--5.1\,cm (Novelda),
+1.4--11.5\,cm (UMAIN), 0.18--1.44\,m (FMCW). Simulated stress levels; no hardware limit was measured.}\label{tab:noise}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.85}
+\begin{tabular}{@{}lll l@{}}
+\toprule
+Family & Degradation & Model & Levels $\ell$ \\ \midrule
+\multirow{4}{*}{Receiver} & thermal AWGN & $\tilde z_k=z_k+\sqrt{P\,10^{-\ell/10}}\;w_k$ & SNR 20, 10, 5, 0, $-5$, $-10$\,dB \\
+ & quantization & $\Re,\Im\ \mapsto\ \Delta\lfloor\cdot/\Delta\rceil$, \ $\Delta=2\max(|\Re z|,|\Im z|)/2^{\ell}$ & 12, 10, 8, 6, 4 bits \\
+ & impulsive EMI & $\tilde z_k[m]=z_k[m]+10\sqrt P\,\iota[m]\,w_k[m]$, \ $\iota[m]\sim\mathcal B(\ell)$ & 0.001--0.1 spikes/frame \\
+ & interference tone & $\tilde z_k=z_k+\sqrt P\,10^{-\ell/20}\,c_k\,e^{j2\pi f_it}$, \ $f_i\sim\mathcal U(-3,3)$\,Hz & SIR 20, 10, 0, $-10$\,dB \\ \midrule
+\multirow{3}{*}{\makecell[l]{Oscillator\\ and gain}} & phase drift (common, slow time) & $\tilde z_k[m]=z_k[m]\,e^{j\varphi[m]}$, \ $\varphi[m]=\sum_{m'\le m}\ell\,\epsilon_{m'}/\sqrt{f_s}$ & 0.01--1\,rad/$\sqrt{\text{s}}$ \\
+ & IQ imbalance + DC & $\tilde z_k=\Re z_k+j(1+\ell)(\Im z_k\cos\ell+\Re z_k\sin\ell)+\ell\,\overline{|z|}\,e^{j\theta}$ & 0.05--0.5 \\
+ & gain drift & $\tilde z_k[m]=z_k[m]\,\big(1+\ell\,g_{[0.01,0.3]}[m]\big)$ & 0.05--0.5 relative SD \\ \midrule
+\multirow{3}{*}{Timing} & frame loss (bursts) & bursts of 5 frames, start prob.\ $\ell/5$ per frame; zero-order hold & 1--40\,\% \\
+ & timing jitter & $\tilde z_k[m]=z_k(t_m+\eta_m)$, \ $\eta_m\sim\mathcal N(0,\ell^2)$ & 2--20\,ms \\
+ & clock drift & $\tilde z_k[m]=z_k\big((1\pm\ell)\,t_m\big)$ & 0.5--5\,\% \\ \midrule
+\multirow{4}{*}{Scene} & static clutter & $\tilde z_k=z_k+\sqrt P\,10^{\ell/20}\,c_k$ & 0--40\,dB over chest \\
+ & moving clutter & $\tilde z_k=z_k+\ell\sqrt P\,c_k\,e^{j4\pi d_c(t)/\lambda}$, \ $d_c=2\,\mathrm{mm}\cdot g_{[0.05,1]}$ & amplitude 0.1--3 \\
+ & slow-time echo & $\tilde z_k[m]=z_k[m]+\ell\,e^{j\theta}\big(z_k[m-q]-\bar z_k\big)$, \ $q\in\{2,\dots,9\}$ frames & 0.1--0.8 \\
+ & range offset & $\tilde z_k=z_{k\mp\ell}$; vacated bins filled with noise at the quietest bin's level & 1--8 bins \\ \midrule
+\multirow{4}{*}{Motion} & body motion, common-mode (\ref{eq:motion}) & $d=\frac{\ell}{2}\,g_{[0.02,0.3]}+h_{0.5\mathrm s}*\sum_ja_j\,u(t-t_j)$ & 0.2--5\,mm \\
+ & body motion, body only (\ref{eq:bodyonly}) & same $d$ & 0.2--5\,mm \\
+ & mount vibration, cardiac band & $d=\ell\sin(2\pi f_vt+\theta)$, \ $f_v\sim\mathcal U(0.8,2.5)$\,Hz & 0.01--0.3\,mm \\
+ & mount vibration, breathing band & $d=\ell\sin(2\pi f_vt+\theta)$, \ $f_v\sim\mathcal U(0.15,0.5)$\,Hz & 0.1--3\,mm \\ \midrule
+Observation & window length (crop) & first $T$ seconds of the window & 30, 20, 10\,s \\ \bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{HR MAE (bpm) of the 17 unseen subjects, with subject-bootstrap 95\,\% CI; $r$: Pearson and median
+within-person correlation with the PPG label. $^*$Personalized with PPG-labelled windows of other recordings of the
+person. $^\ddagger$Recording-level spectra; 65\,\% of windows gated to the
+constant. $^\S$Controls in which the test window's own radar spectrum is not used. $^\P$Per-person best of
+$\sim$150 chains chosen on the person's own test labels.}\label{tab:hr}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & All cond. & $\leq$5\,bpm & $r$ / $r_{\mathrm{within}}$ \\ \midrule
+Constant (training mean) & 8.29 [5.6, 11.2] & 41\,\% & -- \\
+Fused \texttt{p6}, window & 9.16 & 50\,\% & \\
+Fused \texttt{p6}, rec.\ + gate$^\ddagger$ & \textbf{7.61} [5.4, 10.2] & 50\,\% & \\
+HRSpecNet (CNN) & 7.94 & 53\,\% & \\ \midrule
+Enrolment value$^*$ & 5.01 [4.4, 5.7] & 60\,\% & .80/$-$.02 \\
+\enspace controls$^{*\S}$ & 4.99--5.08 & 60\,\% & $\leq$.80/$<$0 \\
+HRSpecNet + prior$^*$ & 4.61 & 68\,\% & \\
+Rule (\ref{eq:enrol}), nested$^*$ & \textbf{4.37} [3.7, 5.2] & \textbf{69\,\%} & .80/.24 \\
+\midrule
+Mean of 3 enrolments$^*$ & 4.04 & 71\,\% & .86/.03 \\
+Rule with that mean$^*$ & \textbf{3.68} & \textbf{75\,\%} & .86/.21 \\ \midrule
+\emph{Oracle (invalid)$^\P$} & \emph{3.84} & \emph{74\,\%} & \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Clean classical RR MAE (br/min) under other references; kept: share of windows labelled; constant recomputed
+under each rule. Full results: Table~\ref{S-tab:refsens}.}\label{tab:refsens}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+{\begin{tabular}{@{}lcccc@{\hspace{6pt}}ccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Best case} & \multicolumn{3}{c}{All conditions} \\ \cmidrule(lr){2-5}\cmidrule(lr){6-8}
+Reference & kept & Novelda & UMAIN & const. & kept & Novelda & const. \\ \midrule
+agree $<$1\,br/min & 50\,\% & 0.52 & 0.89 & 2.57 & 36\,\% & 1.30 & 3.16 \\
+agree $<$3 (main) & 65\,\% & 0.84 & 1.14 & 2.74 & 53\,\% & 1.78 & 3.21 \\
+agree $<$5\,br/min & 79\,\% & 1.23 & 1.55 & 2.72 & 67\,\% & 2.06 & 3.13 \\
+mean, all windows & 100\,\% & 1.80 & 2.13 & 2.78 & 100\,\% & 2.71 & 2.89 \\
+depth camera alone & 100\,\% & 2.44 & 2.66 & 3.71 & 100\,\% & 3.56 & 4.06 \\
+PPG modulation alone & 100\,\% & 1.82 & 2.13 & 2.97 & 100\,\% & 2.65 & 3.39 \\ \bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table*}[t]
+\caption{UQ on clean data (17 unseen subjects, all conditions; same windows and calibration participants in all rows). RR: agreement with the concordant depth-camera and PPG reference, available for 53\,\% of windows (best case 65\,\%). PICP: coverage of the 95\,\% interval; MPIW: conformal width; IS: interval score; $\rho$: Spearman of $\stot$ (classical: $1/\mathrm{SNR}$) with $|e|$; bold: best per radar.}\label{tab:uq}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+{\begin{tabular}{@{}llcccccccc|cccc@{}}
+\toprule
+ & & \multicolumn{8}{c|}{RR (br/min)} & \multicolumn{4}{c}{HR (bpm)} \\
+Radar & Method & MAE & PICP raw & PICP conf. & MPIW & IS & $\rho$ & AUSE & MAE@80 & MAE & PICP conf. & MPIW & $\rho$ \\ \midrule
+\multirow{4}{*}{Novelda} & MC dropout & 1.99 & 0.81 & 0.92 & 11.4 & 18.6 & 0.47 & 0.29 & 1.68 & 9.45 & 0.85 & 58.1 & 0.05 \\
+ & Ensemble & 1.91 & 0.87 & 0.91 & \textbf{9.4} & \textbf{17.7} & \textbf{0.53} & \textbf{0.26} & 1.53 & 9.14 & 0.84 & 60.9 & $-$0.05 \\
+ & Evidential & 1.96 & 0.71 & 0.91 & 13.7 & 23.3 & 0.40 & 0.35 & 1.67 & 9.56 & 0.87 & 72.3 & 0.01 \\
+ & Classical + SQI & \textbf{1.78} & -- & 0.92 & 12.4 & 20.2 & 0.50 & 0.30 & \textbf{1.21} & \multicolumn{4}{c}{--} \\ \midrule
+\multirow{4}{*}{UMAIN} & MC dropout & 2.51 & 0.73 & 0.93 & 14.1 & 20.5 & 0.42 & 0.31 & 2.23 & 9.12 & 0.87 & 51.3 & $-$0.03 \\
+ & Ensemble & \textbf{2.38} & 0.82 & 0.92 & \textbf{12.1} & \textbf{18.5} & 0.45 & 0.28 & 2.11 & 8.83 & 0.87 & 56.3 & $-$0.05 \\
+ & Evidential & 2.52 & 0.50 & 0.92 & 15.4 & 21.8 & 0.41 & 0.31 & 2.27 & 9.27 & 0.85 & 53.3 & $-$0.05 \\
+ & Classical + SQI & 2.56 & -- & 0.94 & 18.0 & 23.7 & \textbf{0.55} & \textbf{0.25} & \textbf{2.05} & \multicolumn{4}{c}{--} \\ \midrule
+\multirow{4}{*}{FMCW} & MC dropout & 2.98 & 0.69 & 0.90 & 14.5 & 22.4 & 0.18 & 0.42 & 2.92 & 9.12 & 0.89 & 55.7 & 0.04 \\
+ & Ensemble & \textbf{2.81} & 0.86 & 0.88 & \textbf{12.9} & \textbf{21.0} & 0.23 & \textbf{0.37} & \textbf{2.69} & 8.62 & 0.89 & 60.6 & $-$0.02 \\
+ & Evidential & 3.15 & 0.42 & 0.90 & 16.1 & 24.4 & 0.10 & 0.44 & 3.10 & 9.19 & 0.90 & 59.9 & 0.03 \\
+ & Classical + SQI & 3.65 & -- & 0.85 & 16.9 & 31.5 & \textbf{0.31} & 0.40 & 3.46 & \multicolumn{4}{c}{--} \\ \midrule
+\multirow{2}{*}{Constant} & Training mean & 3.21 & -- & 0.87 & 12.4 & 19.6 & -- & -- & -- & 8.29 & 0.82 & 43.0 & -- \\
+ & Training median & 3.24 & -- & 0.88 & 12.5 & 19.4 & -- & -- & -- & 8.24 & 0.81 & 41.5 & -- \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table}[t]
+\caption{Conformal RR coverage of the deep ensemble (all conditions; concordant reference, 53\,\% of windows). Participant: mean $\pm$ SD over 17 participants; MPIW: mean (range over participants), br/min; single: first/second validation participant only; raw: Gaussian/exact. All methods: Table~\ref{S-tab:coverage}.}\label{tab:calib}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+{\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Radar & window & participant & min & $<$.90 & MPIW (range) & single & raw \\ \midrule
+Novelda & 0.91 & 0.91$\pm$0.06 & 0.80 & 9 & 9.4 (5.4--15.1) & 0.91/0.91 & 0.87/0.88 \\
+UMAIN & 0.92 & 0.92$\pm$0.06 & 0.80 & 6 & 12.1 (7.8--16.9) & 0.93/0.91 & 0.82/0.81 \\
+FMCW & 0.88 & 0.88$\pm$0.13 & 0.56 & 9 & 12.9 (9.0--18.8) & 0.87/0.91 & 0.86/0.84 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\caption{Corruption vs.\ error detection (RR, best case, most severe level; concordant reference, 65\,\% of windows), ensemble $\stot$ / classical SQI: AUROC for degraded vs.\ clean windows (corr.) and for $|e|>2$\,br/min (err.); output kept and its MAE at the validation threshold for 5\,\% clean alerts; @80: MAE of the 80\,\% most certain windows. Full: Table~\ref{S-tab:errdetfull}.}\label{tab:errdet}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+{\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Radar & Degradation & MAE & corr. & err. & kept (\%) & MAE kept & @80 \\ \midrule
+Novelda & clean & 1.05/0.84 & -- & 0.82/0.85 & 84/86 & 0.91/0.66 & 0.83/0.50 \\
+ & thermal $-10$\,dB & 3.88/1.16 & 0.75/0.61 & 0.83/0.85 & 51/85 & 2.96/0.81 & 3.89/0.65 \\
+ & interference & 3.15/2.44 & 0.72/0.39 & 0.78/0.41 & 52/90 & 2.56/2.44 & 2.93/2.52 \\
+ & phase drift 1 & 3.13/4.00 & 0.82/0.86 & 0.77/0.82 & 37/37 & 3.10/3.94 & 3.18/3.94 \\
+ & gain drift 0.5 & 3.03/2.70 & 0.53/0.56 & 0.64/0.68 & 90/89 & 3.03/2.69 & 3.06/2.68 \\
+ & vibration 3\,mm & 4.36/5.74 & 0.46/0.13 & 0.58/0.28 & 75/99 & 4.12/5.71 & 4.23/5.56 \\
+\midrule
+UMAIN & clean & 1.33/1.14 & -- & 0.80/0.81 & 87/82 & 1.09/0.81 & 1.00/0.72 \\
+ & thermal $-10$\,dB & 2.64/1.85 & 0.77/0.59 & 0.79/0.80 & 59/82 & 2.06/1.51 & 2.36/1.25 \\
+ & interference & 3.03/2.59 & 0.74/0.38 & 0.82/0.45 & 56/89 & 1.79/2.56 & 2.45/2.68 \\
+ & phase drift 1 & 3.47/4.63 & 0.81/0.81 & 0.72/0.80 & 61/62 & 3.72/4.44 & 3.65/4.48 \\
+ & gain drift 0.5 & 4.08/3.59 & 0.44/0.39 & 0.56/0.55 & 99/99 & 4.09/3.59 & 4.38/3.62 \\
+ & vibration 3\,mm & 4.03/6.34 & 0.50/0.03 & 0.58/0.22 & 76/100 & 4.08/6.34 & 4.09/5.71 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[!htb]
+\caption{Clean accuracy of the classical estimator selected on the participants not tested in the fold (RR: highest-SNR FFT; HR:
+Novelda highest-SNR FFT, UMAIN chest-bin autocorrelation, FMCW chest-bin FFT) on the best-case test windows
+(824 windows, unseen subjects).}\label{tab:clean}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Novelda & UMAIN & FMCW & Constant \\ \midrule
+RR MAE (br/min) & \textbf{0.84} & 1.14 & 2.84 & 2.74 \\
+RR within 2\,br/min & \textbf{92\,\%} & 87\,\% & 58\,\% & 43\,\% \\
+HR MAE (bpm) & 14.60 & 18.95 & 16.42 & \textbf{8.35} \\
+HR within 5\,bpm & \textbf{45\,\%} & 20\,\% & 25\,\% & 42\,\% \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\caption{Real vs.\ simulated body motion: median share of the chest-bin displacement power per band (0.5\,m, facing,
+400 windows per set). Simulated: real still windows with body motion added.}\label{tab:valid}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Novelda} & \multicolumn{3}{c}{UMAIN} \\
+ \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Set & $<$0.1 & 0.1--0.6 & 0.6--3\,Hz & $<$0.1 & 0.1--0.6 & 0.6--3\,Hz \\ \midrule
+Real, still & 0.069 & 0.887 & 0.033 & 0.104 & 0.750 & 0.101 \\
+Real, phone use & \textbf{0.116} & 0.762 & \textbf{0.088} & \textbf{0.161} & 0.602 & \textbf{0.187} \\
+Sim.\ 0.5\,mm & 0.084 & 0.876 & 0.032 & 0.133 & 0.772 & 0.070 \\
+Sim.\ 1\,mm & 0.104 & 0.860 & 0.028 & 0.149 & 0.787 & 0.038 \\
+Sim.\ 2\,mm & 0.117 & 0.849 & 0.025 & 0.165 & 0.801 & 0.021 \\
+Sim.\ 5\,mm & 0.128 & 0.831 & 0.036 & 0.163 & 0.814 & 0.017 \\ \bottomrule
+\end{tabular}
+\end{table}
+

@@ -1,0 +1,33 @@
+\begin{table}[!htb]
+\caption{Selective RR prediction (best case) by subset of degradation levels (number of levels in brackets; harmful: $\Delta$MAE $>0.5$\,br/min for either estimator): MAE of all windows and of the 50\,\% least uncertain, and share of windows with $|e|>2$\,br/min, ensemble / classical. Availability of SQI withholding with the threshold fixed at the median SNR of the two validation participants of the fold (clean, all conditions): Novelda 49\,\% kept (per subject 30--83\,\%), 32\,\% of recordings without output, 90\,\% of kept windows within $\pm$2\,br/min; UMAIN 50\,\% kept (per subject 31--74\,\%), 23\,\% of recordings without output, 83\,\% of kept windows within $\pm$2\,br/min; FMCW 47\,\% kept (per subject 32--64\,\%), 12\,\% of recordings without output, 61\,\% of kept windows within $\pm$2\,br/min.}\label{tab:selsub}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+{\begin{tabular}{@{}llccc@{}}
+\toprule
+Radar & Subset & MAE & MAE@50 & $|e|>2$ (\%) \\ \midrule
+Novelda & clean (1) & 1.05 / 0.84 & 0.65 / 0.30 & 15 / 8 \\
+ & harmful (20) & 2.72 / 2.04 & 1.79 / 1.58 & 44 / 27 \\
+ & receiver (20) & 1.71 / 1.05 & 0.71 / 0.57 & 25 / 11 \\
+ & oscillator/gain (14) & 1.54 / 1.36 & 0.98 / 0.57 & 25 / 18 \\
+ & timing (13) & 1.08 / 0.90 & 0.70 / 0.37 & 16 / 9 \\
+ & scene (17) & 1.43 / 0.96 & 0.66 / 0.30 & 21 / 10 \\
+ & motion (13) & 1.86 / 1.82 & 1.31 / 1.53 & 30 / 24 \\
+\midrule
+UMAIN & clean (1) & 1.33 / 1.14 & 0.77 / 0.56 & 23 / 13 \\
+ & harmful (24) & 2.77 / 2.72 & 2.41 / 2.40 & 49 / 39 \\
+ & receiver (20) & 1.70 / 1.44 & 0.85 / 0.88 & 30 / 17 \\
+ & oscillator/gain (14) & 2.22 / 2.13 & 1.84 / 1.35 & 40 / 32 \\
+ & timing (13) & 1.33 / 1.21 & 0.83 / 0.60 & 23 / 14 \\
+ & scene (17) & 1.45 / 1.30 & 0.81 / 0.55 & 25 / 15 \\
+ & motion (13) & 2.44 / 2.55 & 2.11 / 2.54 & 43 / 36 \\
+\midrule
+FMCW & clean (1) & 1.97 / 2.84 & 1.79 / 2.17 & 37 / 42 \\
+ & harmful (33) & 3.07 / 4.04 & 3.07 / 3.82 & 60 / 60 \\
+ & receiver (20) & 2.63 / 3.63 & 2.47 / 3.19 & 52 / 54 \\
+ & oscillator/gain (14) & 2.12 / 3.05 & 1.92 / 2.26 & 41 / 45 \\
+ & timing (13) & 2.07 / 3.04 & 1.86 / 2.38 & 40 / 45 \\
+ & scene (17) & 2.71 / 3.44 & 2.62 / 2.74 & 53 / 52 \\
+ & motion (13) & 2.90 / 4.01 & 2.73 / 4.23 & 54 / 59 \\
+\bottomrule
+\end{tabular}}
+\end{table}

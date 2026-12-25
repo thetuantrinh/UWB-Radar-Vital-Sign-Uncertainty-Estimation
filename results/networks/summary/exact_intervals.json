@@ -1,0 +1,65 @@
+{
+ "novelda|ens": {
+  "n": 5370,
+  "cover_exact": 0.8761638733705773,
+  "width_exact": 7.239175835403607,
+  "cover_gauss": 0.87243947858473,
+  "width_gauss": 7.3447577980037515
+ },
+ "novelda|mc": {
+  "n": 5370,
+  "cover_exact": 0.8197392923649907,
+  "width_exact": 6.3572744020667376,
+  "cover_gauss": 0.8057728119180633,
+  "width_gauss": 6.016787677423839
+ },
+ "novelda|der": {
+  "n": 5370,
+  "cover_exact": 0.6949720670391062,
+  "width_exact": 4.466836704900963,
+  "cover_gauss": 0.7119180633147114,
+  "width_gauss": 5.156041890346891
+ },
+ "umain|ens": {
+  "n": 5370,
+  "cover_exact": 0.8098696461824954,
+  "width_exact": 7.633114494235856,
+  "cover_gauss": 0.8232774674115456,
+  "width_gauss": 8.027788741355009
+ },
+ "umain|mc": {
+  "n": 5370,
+  "cover_exact": 0.7497206703910615,
+  "width_exact": 6.571008724516511,
+  "cover_gauss": 0.7329608938547486,
+  "width_gauss": 6.316285245874382
+ },
+ "umain|der": {
+  "n": 5370,
+  "cover_exact": 0.4998137802607076,
+  "width_exact": 3.718369170774506,
+  "cover_gauss": 0.5033519553072626,
+  "width_gauss": 3.7803912893752227
+ },
+ "fmcw|ens": {
+  "n": 5370,
+  "cover_exact": 0.839292364990689,
+  "width_exact": 10.12832274474354,
+  "cover_gauss": 0.8584729981378026,
+  "width_gauss": 10.793485223562895
+ },
+ "fmcw|mc": {
+  "n": 5370,
+  "cover_exact": 0.7109869646182495,
+  "width_exact": 7.750410053877633,
+  "cover_gauss": 0.6891992551210429,
+  "width_gauss": 7.313606087535437
+ },
+ "fmcw|der": {
+  "n": 5370,
+  "cover_exact": 0.41527001862197394,
+  "width_exact": 4.055216865385571,
+  "cover_gauss": 0.41508379888268154,
+  "width_gauss": 4.057229233780705
+ }
+}
