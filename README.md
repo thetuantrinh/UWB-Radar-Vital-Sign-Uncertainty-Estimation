@@ -217,4 +217,4 @@ The code is under the MIT licence ([`LICENSE`](LICENSE)).
 
 ## Contact
 **Minhhuy Le** (`huy.leminh@phenikaa-uni.edu.vn`)
-- Faculty of Electrical and Electronic Engineering & Intelligent Communication System Laboratory (ICSLab), Phenikaa University, Hanoi, Vietnam.
+- Faculty of Electrical and Electronic Engineering, Phenikaa School of Engineering, Phenikaa University, Hanoi, Vietnam.
