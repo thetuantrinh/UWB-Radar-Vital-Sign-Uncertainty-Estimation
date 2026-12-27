@@ -790,7 +790,7 @@ class Tables:
             rows.append([f + 1, *c, w, l])
         cap = (r"\rev{Participants of the five folds. Every participant is tested in exactly one fold; the three sets of a fold "
                r"are disjoint. Windows per radar: training / validation / test. Networks are trained on every second training "
-               r"window. The codes S01--S17 are those of the shared predictions and differ from the display order of other "
+               r"window. The codes S01--S17 are those of the code repository and differ from the display order of other "
                r"tables and figures.}")
         head = r"Fold & Training & Validation (calibration) & Test & Windows & With RR reference \\ \midrule"
         return table("table*", cap, "tab:splits", "scriptsize", 3,

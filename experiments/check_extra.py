@@ -2,7 +2,8 @@
     python experiments/check_extra.py --new DIR [--published FOLDER]
 For each figure: every drawn curve, marker and line is matched with the nearest one of the same colour; the largest distance is
 given in points of the page (a line is 0.5-1 pt wide). Texts are compared as strings; images as mean pixel difference (0-255).
-Exit code 1 if a figure (other than rr_curves, or those of KNOWN for the files of version R1) has a shape without a partner (within 3 pt) or one that is more than 1 pt away.
+Exit code 1 if a figure (other than rr_curves, or those of KNOWN for the files of version R1) has a shape without a partner (within 3 pt) or one that is more than 1 pt away
+(LEGEND: 2 pt for the legend keys, which hold no data).
 """
 import argparse
 import os
@@ -18,6 +19,8 @@ KNOWN = {"noise_gallery": "the label 0.3 rad/sqrt(s) is pasted over the printed 
          "heatmap_delta": "two pasted labels; seven printed values were rounded twice (0.1 off)",
          "rr_curves": "panels are placed up to 3 pt elsewhere; the plotted values are compared by check_rebuilt.py",
          "waveforms": "the setting of the FMCW heartbeat example is unknown"}
+# number of legend keys, drawn last; matplotlib 3.11 places them 0.4-1.05 pt from their position in 3.10 (printed figures)
+LEGEND = {"fusion_rr": 3, "supp_fusion_hr": 3}
 FIGS = ["dataset", "noise_gallery", "heatmap_delta", "eta_collapse", "hr_person"]
 
 
@@ -51,9 +54,9 @@ def main():
         if not os.path.exists(f"{a.published}/{n}.pdf"):
             continue
         A, B = (pymupdf.open(f"{d}/{n}.pdf")[0] for d in (a.published, a.new))
-        P, Q, worst, missing = shapes(A), shapes(B), [], 0
+        P, Q, worst, missing, far = shapes(A), shapes(B), [], 0, False
         free = list(range(len(Q)))
-        for t, c, p in P:
+        for i, (t, c, p) in enumerate(P):
             m = [(distance(p, Q[j][2]), j) for j in free if Q[j][1] == c]
             if not m or min(m)[0] > 3:
                 missing += 1
@@ -61,6 +64,7 @@ def main():
                 continue
             d, j = min(m)
             free.remove(j)
+            far |= d > (2 if i >= len(P) - LEGEND.get(n, 0) else 1)
             worst.append((round(float(d), 3), t, c, p.min(0).round(1).tolist(), p.max(0).round(1).tolist()))
         worst.sort(key=lambda w: -w[0])
         near = [w[0] for w in worst if w[0] < 99]
@@ -71,7 +75,7 @@ def main():
         print(f"{n}: size {A.rect.width:.1f} x {A.rect.height:.1f} / {B.rect.width:.1f} x {B.rect.height:.1f}; {len(P)} shapes, "
               f"{missing} without a partner, {len(free)} extra; distance median {np.median(near or [0]):.3f}, largest {max(near or [0]):.3f} pt; "
               f"mean pixel difference {np.abs(I[:h, :w] - K[:h, :w]).mean():.2f}")
-        if missing or free or (near and max(near) > 1):
+        if missing or free or far:
             print("     known:" if n in known else "     DIFFERENT", known.get(n, ""))
             bad += [n] * (n not in known)
         for x in worst[:4]:
