@@ -210,9 +210,8 @@ All 17 impairments (77 severity levels, plus 3 observation window lengths in `su
 
 ---
 
-## Citation and licence
+## Licence
 
-Please cite the paper; [`CITATION.cff`](CITATION.cff) holds the reference.
 The code is under the MIT licence ([`LICENSE`](LICENSE)).
 
 ## Contact
